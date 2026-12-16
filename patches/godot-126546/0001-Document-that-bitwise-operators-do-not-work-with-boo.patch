@@ -1,0 +1,25 @@
+From f280a7031d03ce065c11772d1c4de4a9c15b3704 Mon Sep 17 00:00:00 2001
+From: LukasCS <212008074+LukasCS@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 17:12:38 +0000
+Subject: [PATCH] Document that bitwise operators do not work with `bool` in
+ GDScript
+
+---
+ doc/classes/bool.xml | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/doc/classes/bool.xml b/doc/classes/bool.xml
+index e83689f..ba9f665 100644
+--- a/doc/classes/bool.xml
++++ b/doc/classes/bool.xml
+@@ -42,6 +42,7 @@
+ 		}
+ 		[/csharp]
+ 		[/codeblocks]
++		[b]Note:[/b] In GDScript, the bitwise operators [code]|[/code], [code]&amp;[/code], and [code]^[/code], and the assignment operators [code]|=[/code], [code]&amp;=[/code], and [code]^=[/code], are only defined for [int]. They cannot be used with two [bool] values. To combine booleans, use the logical operators instead, for example [code]b = b or a[/code] in place of [code]b |= a[/code], and [code]b = b and a[/code] in place of [code]b &amp;= a[/code].
+ 		[b]Note:[/b] In modern programming languages, logical operators are evaluated in order. All remaining conditions are skipped if their result would have no effect on the final value. This concept is known as [url=https://en.wikipedia.org/wiki/Short-circuit_evaluation]short-circuit evaluation[/url] and can be useful to avoid evaluating expensive conditions in some performance-critical cases.
+ 		[b]Note:[/b] By convention, built-in methods and properties that return booleans are usually defined as yes-no questions, single adjectives, or similar ([method String.is_empty], [method Node.can_process], [member Camera2D.enabled], etc.).
+ 	</description>
+-- 
+2.43.0
+

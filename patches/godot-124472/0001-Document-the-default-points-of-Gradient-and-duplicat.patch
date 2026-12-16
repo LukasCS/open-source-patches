@@ -1,0 +1,33 @@
+From a109c9e0967def7e102e70ef350de803ada2ab2d Mon Sep 17 00:00:00 2001
+From: LukasCS <212008074+LukasCS@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 17:12:31 +0000
+Subject: [PATCH] Document the default points of `Gradient` and duplicate
+ offsets in `add_point()`
+
+---
+ doc/classes/Gradient.xml | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/doc/classes/Gradient.xml b/doc/classes/Gradient.xml
+index dbe1a5f..fde98c8 100644
+--- a/doc/classes/Gradient.xml
++++ b/doc/classes/Gradient.xml
+@@ -5,6 +5,7 @@
+ 	</brief_description>
+ 	<description>
+ 		This resource describes a color transition by defining a set of colored points and how to interpolate between them.
++		A new [Gradient] has two points: black at offset [code]0.0[/code] and white at offset [code]1.0[/code]. To start from different colors, change these points with [method set_color] and [method set_offset], or replace all points with [member offsets] and [member colors].
+ 		See also [Curve] which supports more complex easing methods, but does not support colors.
+ 	</description>
+ 	<tutorials>
+@@ -16,6 +17,7 @@
+ 			<param index="1" name="color" type="Color" />
+ 			<description>
+ 				Adds the specified color to the gradient, with the specified offset.
++				[b]Note:[/b] This method does not replace a point that already has the same offset. If two points share an offset, the result can look as if the new point has no effect. For example, [code]add_point(1.0, Color.BLACK)[/code] on a new [Gradient] adds a second point at [code]1.0[/code] next to the default white point. Use [method set_color] to change the color of an existing point instead.
+ 			</description>
+ 		</method>
+ 		<method name="get_color">
+-- 
+2.43.0
+

@@ -1,0 +1,11 @@
+(?<=^.{0,3})a            match at 0
+(?<=^.{0,255})a          match at 0
+(?<=^.{0,256})a          compile error 200 at 0: branch too long in variable-length lookbehind assertion
+(?<=^.{0,255}.{0,1})a    compile error 200 at 0: branch too long in variable-length lookbehind assertion
+(?<=^.{0,})a             compile error 125 at 0: length of lookbehind assertion is not limited
+(?<=^.*)a                compile error 125 at 0: length of lookbehind assertion is not limited
+a(?=.{0,3}$)             match at 4
+a(?=.{0,255}$)           match at 0
+a(?=.{0,256}$)           match at 0
+a(?=.{0,1000}$)          match at 0
+a(?=.{0,}$)              match at 0
