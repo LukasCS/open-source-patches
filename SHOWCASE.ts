@@ -1,0 +1,20 @@
+  {
+    slug: 'open-source-patches',
+    row: 26,
+    skill: 'Open-source contributions',
+    name: 'Open-source patches',
+    tagline: 'Ten fixes for open Playwright and Godot issues, each with a test or a doc check, tracked on one page.',
+    summary: [
+      'Four Playwright bug fixes: tsconfig paths for .mts and .cts test files, exact paths keys over wildcard keys, toHaveJSProperty retrying when a parent is null, and the [active] attribute in toMatchAriaSnapshot. Each comes with a test that failed without the change; the changed spec files pass in Chromium.',
+      'Six Godot class reference fixes, written from the engine source, all passing Godot\'s class reference checker; the RegEx one adds a unit test and a C probe of the bundled PCRE2. The page lists each issue, its checks and its status: prepared, not opened yet.',
+    ],
+    kinds: ['tool'],
+    stack: ['TypeScript', 'Playwright', 'C++', 'Godot', 'Python', 'GitHub Actions'],
+    live: { url: 'https://lukascs.github.io/open-source-patches/', label: 'See the tracker', embed: true },
+    checks: ['see_it_run.py: patch files, authors, issue numbers, page data rebuilt from the logs, every patch applies to its upstream base commit, the page in Chromium; 28 of 28 checks.', 'prove.py: every README number re-read from the saved test logs.'],
+    shots: [
+      { file: 'open-source-patches-1', alt: 'The tracker: 10 patches prepared, 0 pull requests opened, how the issues were chosen, and the first issues with their status.' },
+      { file: 'open-source-patches-2', alt: 'The toHaveJSProperty fix opened: the checks run, with the new tests failing without the change and 66 tests passing with it.' },
+      { file: 'open-source-patches-3', alt: 'The patch viewer showing the change to injectedScript.ts and the new test.' },
+    ],
+  },
