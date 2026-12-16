@@ -1,0 +1,4 @@
+
+> playwright-internal@1.67.0-next test
+> playwright test --config=tests/library/playwright.config.ts --list --reporter=./tests/config/registryReporter.ts
+

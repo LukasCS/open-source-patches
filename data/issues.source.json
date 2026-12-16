@@ -1,0 +1,413 @@
+{
+  "checked": "2026-12-16",
+  "run_date": "2026-12-16",
+  "search": [
+    "On 2026-12-16 the GitHub search API found open issues labelled \"good first issue\" or \"help wanted\" only in Ollama: #12954 and #10333 (each already had 8 or more open pull requests) and #4072 (assigned). None of them was free to take.",
+    "Playwright had 27 open issues and none carried those labels. FastAPI had 1 open issue (its roadmap); it takes questions and bug reports in GitHub Discussions. Godot had none with those labels.",
+    "So the ten below are small open issues with no assignee and no pull request that mentions them, chosen because each has a clear, testable fix. None of them carries a beginner label; the labels each issue had on 2026-12-16 are shown."
+  ],
+  "projects_without_patch": [
+    {
+      "project": "FastAPI",
+      "reason": "Its only open issue on 2026-12-16 was the roadmap; bugs and questions go to GitHub Discussions, which this search did not cover."
+    },
+    {
+      "project": "Ollama",
+      "reason": "Its 3 beginner-labelled issues were taken (two with 8 or more open pull requests each, one assigned). Of the 100 newest bug reports, every small one already had a pull request; the rest needed specific GPUs or the hosted service."
+    }
+  ],
+  "issues": [
+    {
+      "project": "Playwright",
+      "repo": "microsoft/playwright",
+      "number": 44799,
+      "kind": "code fix with test",
+      "base": "780888d4ffb6a553fc81089ef3aaa36639bfc176",
+      "change": "Treats .mts and .cts files as TypeScript in the test runner's transform, so tsconfig paths apply to them without allowJs.",
+      "files": [
+        "packages/playwright/src/transform/transform.ts",
+        "tests/playwright-test/resolver.spec.ts"
+      ],
+      "runs": [
+        {
+          "what": "New test without the source change (must fail)",
+          "command": "npm run ttest -- tests/playwright-test/resolver.spec.ts -g \".mts and .cts\"",
+          "log": "runs/playwright-44799-before-fix.log",
+          "kind": "pw",
+          "expect": "fail"
+        },
+        {
+          "what": "resolver.spec.ts with the change",
+          "command": "npm run ttest -- tests/playwright-test/resolver.spec.ts",
+          "log": "runs/playwright-44799-with-fix.log",
+          "kind": "pw",
+          "expect": "pass"
+        },
+        {
+          "what": "ESLint on the changed files",
+          "command": "npx eslint <changed .ts files>",
+          "log": "runs/playwright-44799-eslint.log",
+          "kind": "exit",
+          "summary": "eslint fix-44799"
+        }
+      ],
+      "not_run": [
+        "Windows and macOS: only Linux was available.",
+        "The full lint and type check (npm run flint) and the full test-runner suite (npm run ttest): only resolver.spec.ts and the changed file were checked."
+      ]
+    },
+    {
+      "project": "Playwright",
+      "repo": "microsoft/playwright",
+      "number": 44794,
+      "kind": "code fix with test",
+      "base": "780888d4ffb6a553fc81089ef3aaa36639bfc176",
+      "change": "Gives an exact tsconfig paths key (no *) precedence over a wildcard key with the same prefix, as TypeScript does.",
+      "files": [
+        "packages/playwright/src/transform/transform.ts",
+        "tests/playwright-test/resolver.spec.ts"
+      ],
+      "runs": [
+        {
+          "what": "New test without the source change (must fail)",
+          "command": "npm run ttest -- tests/playwright-test/resolver.spec.ts -g \"exact path key\"",
+          "log": "runs/playwright-44794-before-fix.log",
+          "kind": "pw",
+          "expect": "fail"
+        },
+        {
+          "what": "resolver.spec.ts with the change",
+          "command": "npm run ttest -- tests/playwright-test/resolver.spec.ts",
+          "log": "runs/playwright-44794-with-fix.log",
+          "kind": "pw",
+          "expect": "pass"
+        },
+        {
+          "what": "ESLint on the changed files",
+          "command": "npx eslint <changed .ts files>",
+          "log": "runs/playwright-44794-eslint.log",
+          "kind": "exit",
+          "summary": "eslint fix-44794"
+        }
+      ],
+      "not_run": [
+        "Windows and macOS: only Linux was available.",
+        "The full lint and type check (npm run flint) and the full test-runner suite (npm run ttest): only resolver.spec.ts and the changed file were checked."
+      ]
+    },
+    {
+      "project": "Playwright",
+      "repo": "microsoft/playwright",
+      "number": 44800,
+      "kind": "code fix with test",
+      "base": "780888d4ffb6a553fc81089ef3aaa36639bfc176",
+      "change": "toHaveJSProperty keeps retrying when a parent property on the path is null, instead of failing at once with a TypeError.",
+      "files": [
+        "packages/injected/src/injectedScript.ts",
+        "tests/page/expect-misc.spec.ts",
+        "tests/registry.md"
+      ],
+      "runs": [
+        {
+          "what": "New tests EX-331 and EX-332 without the source change, Chromium (must fail)",
+          "command": "npx playwright test --config=tests/library/playwright.config.ts --project=chromium-page tests/page/expect-misc.spec.ts -g \"EX-33[12]\"",
+          "log": "runs/playwright-44800-before-fix.log",
+          "kind": "pw",
+          "expect": "fail"
+        },
+        {
+          "what": "expect-misc.spec.ts with the change, Chromium",
+          "command": "npx playwright test --config=tests/library/playwright.config.ts --project=chromium-page tests/page/expect-misc.spec.ts",
+          "log": "runs/playwright-44800-with-fix.log",
+          "kind": "pw",
+          "expect": "pass"
+        },
+        {
+          "what": "Test registry check (every test ID listed in tests/registry.md)",
+          "command": "npm run test -- --list --reporter=./tests/config/registryReporter.ts",
+          "log": "runs/playwright-44800-registry.log",
+          "kind": "exit",
+          "summary": "registry 44800"
+        },
+        {
+          "what": "ESLint on the changed files",
+          "command": "npx eslint <changed .ts files>",
+          "log": "runs/playwright-44800-eslint.log",
+          "kind": "exit",
+          "summary": "eslint fix-44800"
+        }
+      ],
+      "not_run": [
+        "The same test in Firefox and WebKit: the browser builds in the Playwright image (Firefox 1586) do not match the ones this Playwright commit pins (Firefox 1588), and downloading browsers from cdn.playwright.dev was refused by this workspace's network.",
+        "Windows and macOS: only Linux was available.",
+        "The full lint and type check (npm run flint) and the full test suites: only the changed files and the changed spec files were checked."
+      ]
+    },
+    {
+      "project": "Playwright",
+      "repo": "microsoft/playwright",
+      "number": 44797,
+      "kind": "code fix with test",
+      "base": "780888d4ffb6a553fc81089ef3aaa36639bfc176",
+      "change": "toMatchAriaSnapshot compares the [active] attribute, so a snapshot with [active] no longer matches an element that does not have focus.",
+      "files": [
+        "packages/injected/src/ariaSnapshot.ts",
+        "tests/page/to-match-aria-snapshot.spec.ts",
+        "tests/registry.md"
+      ],
+      "runs": [
+        {
+          "what": "New test AR-178 without the source change, Chromium (must fail)",
+          "command": "npx playwright test --config=tests/library/playwright.config.ts --project=chromium-page tests/page/to-match-aria-snapshot.spec.ts -g AR-178",
+          "log": "runs/playwright-44797-before-fix.log",
+          "kind": "pw",
+          "expect": "fail"
+        },
+        {
+          "what": "to-match-aria-snapshot.spec.ts with the change, Chromium",
+          "command": "npx playwright test --config=tests/library/playwright.config.ts --project=chromium-page tests/page/to-match-aria-snapshot.spec.ts",
+          "log": "runs/playwright-44797-with-fix.log",
+          "kind": "pw",
+          "expect": "pass"
+        },
+        {
+          "what": "Same test in Firefox (attempt)",
+          "command": "npx playwright test --config=tests/library/playwright.config.ts --project=firefox-page tests/page/to-match-aria-snapshot.spec.ts -g AR-178",
+          "log": "runs/playwright-44797-firefox-attempt.log",
+          "kind": "notrun"
+        },
+        {
+          "what": "Test registry check (every test ID listed in tests/registry.md)",
+          "command": "npm run test -- --list --reporter=./tests/config/registryReporter.ts",
+          "log": "runs/playwright-44797-registry.log",
+          "kind": "exit",
+          "summary": "registry 44797"
+        },
+        {
+          "what": "ESLint on the changed files",
+          "command": "npx eslint <changed .ts files>",
+          "log": "runs/playwright-44797-eslint.log",
+          "kind": "exit",
+          "summary": "eslint fix-44797"
+        }
+      ],
+      "not_run": [
+        "The same test in Firefox and WebKit: the browser builds in the Playwright image (Firefox 1586) do not match the ones this Playwright commit pins (Firefox 1588), and downloading browsers from cdn.playwright.dev was refused by this workspace's network.",
+        "Windows and macOS: only Linux was available.",
+        "The full lint and type check (npm run flint) and the full test suites: only the changed files and the changed spec files were checked."
+      ]
+    },
+    {
+      "project": "Godot",
+      "repo": "godotengine/godot",
+      "number": 117631,
+      "kind": "documentation change",
+      "base": "4e91a806c8bd3b28659ab27f64f79a7e8697b58c",
+      "change": "Corrects get_travel(): it returns the motion made up to the collision, including recovery out of an overlap, and points to get_remainder() for the rest.",
+      "files": [
+        "doc/classes/KinematicCollision2D.xml",
+        "doc/classes/KinematicCollision3D.xml",
+        "doc/classes/PhysicsTestMotionResult2D.xml",
+        "doc/classes/PhysicsTestMotionResult3D.xml"
+      ],
+      "runs": [
+        {
+          "what": "Class reference checker (make_rst.py, the check Godot's CI runs)",
+          "command": "python3 doc/tools/make_rst.py --dry-run doc/classes modules platform",
+          "log": "runs/godot-117631-doccheck.log",
+          "kind": "doccheck"
+        },
+        {
+          "what": "XML schema check of KinematicCollision2D.xml",
+          "command": "xmllint --noout --schema doc/class.xsd doc/classes/KinematicCollision2D.xml",
+          "log": "runs/godot-117631-doccheck.log",
+          "kind": "xmllint",
+          "file": "doc/classes/KinematicCollision2D.xml"
+        },
+        {
+          "what": "XML schema check of KinematicCollision3D.xml",
+          "command": "xmllint --noout --schema doc/class.xsd doc/classes/KinematicCollision3D.xml",
+          "log": "runs/godot-117631-doccheck.log",
+          "kind": "xmllint",
+          "file": "doc/classes/KinematicCollision3D.xml"
+        },
+        {
+          "what": "XML schema check of PhysicsTestMotionResult2D.xml",
+          "command": "xmllint --noout --schema doc/class.xsd doc/classes/PhysicsTestMotionResult2D.xml",
+          "log": "runs/godot-117631-doccheck.log",
+          "kind": "xmllint",
+          "file": "doc/classes/PhysicsTestMotionResult2D.xml"
+        },
+        {
+          "what": "XML schema check of PhysicsTestMotionResult3D.xml",
+          "command": "xmllint --noout --schema doc/class.xsd doc/classes/PhysicsTestMotionResult3D.xml",
+          "log": "runs/godot-117631-doccheck.log",
+          "kind": "xmllint",
+          "file": "doc/classes/PhysicsTestMotionResult3D.xml"
+        }
+      ],
+      "not_run": [
+        "Building the engine and running its unit tests: the SCons build stops with 'The Python zstandard module is needed', and that package was not installed (installing what a project lists waits for Lukas's yes).",
+        "Seeing the changed page in the editor's built-in help or on docs.godotengine.org: only the XML checker and the RST generator in dry-run mode were run."
+      ]
+    },
+    {
+      "project": "Godot",
+      "repo": "godotengine/godot",
+      "number": 124472,
+      "kind": "documentation change",
+      "base": "4e91a806c8bd3b28659ab27f64f79a7e8697b58c",
+      "change": "Says that a new Gradient has two points (black at 0.0, white at 1.0) and that add_point() does not replace a point with the same offset.",
+      "files": [
+        "doc/classes/Gradient.xml"
+      ],
+      "runs": [
+        {
+          "what": "Class reference checker (make_rst.py, the check Godot's CI runs)",
+          "command": "python3 doc/tools/make_rst.py --dry-run doc/classes modules platform",
+          "log": "runs/godot-124472-doccheck.log",
+          "kind": "doccheck"
+        },
+        {
+          "what": "XML schema check of Gradient.xml",
+          "command": "xmllint --noout --schema doc/class.xsd doc/classes/Gradient.xml",
+          "log": "runs/godot-124472-doccheck.log",
+          "kind": "xmllint",
+          "file": "doc/classes/Gradient.xml"
+        }
+      ],
+      "not_run": [
+        "Building the engine and running its unit tests: the SCons build stops with 'The Python zstandard module is needed', and that package was not installed (installing what a project lists waits for Lukas's yes).",
+        "Seeing the changed page in the editor's built-in help or on docs.godotengine.org: only the XML checker and the RST generator in dry-run mode were run."
+      ]
+    },
+    {
+      "project": "Godot",
+      "repo": "godotengine/godot",
+      "number": 126546,
+      "kind": "documentation change",
+      "base": "4e91a806c8bd3b28659ab27f64f79a7e8697b58c",
+      "change": "Says that |, &, ^ and |=, &=, ^= work only on int in GDScript, and shows or/and for bool values.",
+      "files": [
+        "doc/classes/bool.xml"
+      ],
+      "runs": [
+        {
+          "what": "Class reference checker (make_rst.py, the check Godot's CI runs)",
+          "command": "python3 doc/tools/make_rst.py --dry-run doc/classes modules platform",
+          "log": "runs/godot-126546-doccheck.log",
+          "kind": "doccheck"
+        },
+        {
+          "what": "XML schema check of bool.xml",
+          "command": "xmllint --noout --schema doc/class.xsd doc/classes/bool.xml",
+          "log": "runs/godot-126546-doccheck.log",
+          "kind": "xmllint",
+          "file": "doc/classes/bool.xml"
+        }
+      ],
+      "not_run": [
+        "Building the engine and running its unit tests: the SCons build stops with 'The Python zstandard module is needed', and that package was not installed (installing what a project lists waits for Lukas's yes).",
+        "Seeing the changed page in the editor's built-in help or on docs.godotengine.org: only the XML checker and the RST generator in dry-run mode were run."
+      ]
+    },
+    {
+      "project": "Godot",
+      "repo": "godotengine/godot",
+      "number": 122177,
+      "kind": "documentation change",
+      "base": "4e91a806c8bd3b28659ab27f64f79a7e8697b58c",
+      "change": "Says that the attenuation filter follows the volume that reaches the listener (volume_db and max_distance), so it can act with attenuation disabled, and how to turn it off.",
+      "files": [
+        "doc/classes/AudioStreamPlayer3D.xml"
+      ],
+      "runs": [
+        {
+          "what": "Class reference checker (make_rst.py, the check Godot's CI runs)",
+          "command": "python3 doc/tools/make_rst.py --dry-run doc/classes modules platform",
+          "log": "runs/godot-122177-doccheck.log",
+          "kind": "doccheck"
+        },
+        {
+          "what": "XML schema check of AudioStreamPlayer3D.xml",
+          "command": "xmllint --noout --schema doc/class.xsd doc/classes/AudioStreamPlayer3D.xml",
+          "log": "runs/godot-122177-doccheck.log",
+          "kind": "xmllint",
+          "file": "doc/classes/AudioStreamPlayer3D.xml"
+        }
+      ],
+      "not_run": [
+        "Building the engine and running its unit tests: the SCons build stops with 'The Python zstandard module is needed', and that package was not installed (installing what a project lists waits for Lukas's yes).",
+        "Listening to the sound in a running engine: the explanation comes from reading audio_stream_player_3d.cpp.",
+        "Seeing the changed page in the editor's built-in help or on docs.godotengine.org: only the XML checker and the RST generator in dry-run mode were run."
+      ]
+    },
+    {
+      "project": "Godot",
+      "repo": "godotengine/godot",
+      "number": 119628,
+      "kind": "documentation change",
+      "base": "4e91a806c8bd3b28659ab27f64f79a7e8697b58c",
+      "change": "Says what Logger._log_error() receives for push_error() and push_warning(): the engine's function, file and line, the message in code, an empty rationale.",
+      "files": [
+        "doc/classes/Logger.xml"
+      ],
+      "runs": [
+        {
+          "what": "Class reference checker (make_rst.py, the check Godot's CI runs)",
+          "command": "python3 doc/tools/make_rst.py --dry-run doc/classes modules platform",
+          "log": "runs/godot-119628-doccheck.log",
+          "kind": "doccheck"
+        },
+        {
+          "what": "XML schema check of Logger.xml",
+          "command": "xmllint --noout --schema doc/class.xsd doc/classes/Logger.xml",
+          "log": "runs/godot-119628-doccheck.log",
+          "kind": "xmllint",
+          "file": "doc/classes/Logger.xml"
+        }
+      ],
+      "not_run": [
+        "Building the engine and running its unit tests: the SCons build stops with 'The Python zstandard module is needed', and that package was not installed (installing what a project lists waits for Lukas's yes).",
+        "Seeing the changed page in the editor's built-in help or on docs.godotengine.org: only the XML checker and the RST generator in dry-run mode were run."
+      ]
+    },
+    {
+      "project": "Godot",
+      "repo": "godotengine/godot",
+      "number": 117799,
+      "kind": "documentation change with unit test",
+      "base": "4e91a806c8bd3b28659ab27f64f79a7e8697b58c",
+      "change": "Says that a RegEx lookbehind can match at most 255 characters and that compile() fails beyond that; adds a unit test for the limit.",
+      "files": [
+        "doc/classes/RegEx.xml",
+        "tests/core/string/test_regex.cpp"
+      ],
+      "runs": [
+        {
+          "what": "Class reference checker (make_rst.py, the check Godot's CI runs)",
+          "command": "python3 doc/tools/make_rst.py --dry-run doc/classes modules platform",
+          "log": "runs/godot-117799-doccheck.log",
+          "kind": "doccheck"
+        },
+        {
+          "what": "XML schema check of RegEx.xml",
+          "command": "xmllint --noout --schema doc/class.xsd doc/classes/RegEx.xml",
+          "log": "runs/godot-117799-doccheck.log",
+          "kind": "xmllint",
+          "file": "doc/classes/RegEx.xml"
+        },
+        {
+          "what": "PCRE2 10.49 from Godot's thirdparty folder, built with Godot's defines: which lookbehinds compile",
+          "command": "patches/godot-117799/pcre-probe/build_and_run.sh <godot checkout>",
+          "log": "runs/godot-117799-pcre-probe.log",
+          "kind": "probe"
+        }
+      ],
+      "not_run": [
+        "The new unit test in tests/core/string/test_regex.cpp: it needs the engine build, which stops with 'The Python zstandard module is needed' (package not installed without Lukas's yes). The same PCRE2 behaviour was checked with the small C program instead.",
+        "Seeing the changed page in the editor's built-in help or on docs.godotengine.org: only the XML checker and the RST generator in dry-run mode were run."
+      ]
+    }
+  ]
+}

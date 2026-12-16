@@ -1,0 +1,58 @@
+
+> playwright-internal@1.67.0-next ttest
+> node ./tests/playwright-test/stable-test-runner/node_modules/@playwright/test/cli test --config=tests/playwright-test/playwright.config.ts tests/playwright-test/resolver.spec.ts -g exact path key
+
+
+Running 1 test using 1 worker
+
+====== node /root/up/playwright/packages/playwright-test/cli.js test --workers=2
+
+Running 1 test using 1 worker
+
+  ✘  1 [foo] › a.test.ts:4:7 › test (9ms)
+
+
+  1) [foo] › a.test.ts:4:7 › test ──────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "button"
+    Received: "index"
+
+      3 |       import { test, expect } from '@playwright/test';
+      4 |       test('test', () => {
+    > 5 |         expect(label).toBe('button');
+        |                       ^
+      6 |       });
+      7 |     
+        at /root/up/playwright/test-results/resolver-should-prefer-an--63e8f-rd-key-with-the-same-prefix-playwright-test/a.test.ts:5:23
+
+    Error Context: test-results/a-test-foo/error-context.md
+
+  1 failed
+    [foo] › a.test.ts:4:7 › test ───────────────────────────────────────────────────────────────────
+
+=========================================
+  ✘  1 [playwright-test] › tests/playwright-test/resolver.spec.ts:363:1 › should prefer an exact path key over a wildcard key with the same prefix (1.1s)
+
+
+  1) [playwright-test] › tests/playwright-test/resolver.spec.ts:363:1 › should prefer an exact path key over a wildcard key with the same prefix 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      387 |   });
+      388 |
+    > 389 |   expect(result.passed).toBe(1);
+          |                         ^
+      390 |   expect(result.exitCode).toBe(0);
+      391 | });
+      392 |
+        at /root/up/playwright/tests/playwright-test/resolver.spec.ts:389:25
+
+    Error Context: test-results/resolver-should-prefer-an--63e8f-rd-key-with-the-same-prefix-playwright-test/error-context.md
+
+  1 failed
+    [playwright-test] › tests/playwright-test/resolver.spec.ts:363:1 › should prefer an exact path key over a wildcard key with the same prefix 

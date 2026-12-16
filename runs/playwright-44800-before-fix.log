@@ -1,0 +1,243 @@
+
+Running 2 tests using 1 worker
+×××F×××F
+
+  1) [chromium-page] › tests/page/expect-misc.spec.ts:226:3 › toHaveJSProperty › EX-331 retry nested when a parent is null 
+
+    Error: expect(locator).toHaveJSProperty(expected) failed
+
+    Locator: locator('div')
+    Expected: 42
+    Error: TypeError: Cannot read properties of null (reading 'amount')
+        at InjectedScript.expectSingleElement (<anonymous>:8458:32)
+        at InjectedScript.expect (<anonymous>:8357:77)
+        at eval (eval at eval (:7252:24), <anonymous>:4:49)
+        at eval (eval at evaluate (:377:30), <anonymous>:15:22)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+
+    Call log:
+      - Expect "toHaveJSProperty" locator('div') with timeout 5000ms
+      - waiting for locator('div')
+
+        at InjectedScript.expectSingleElement (<anonymous>:8458:32)
+        at InjectedScript.expect (<anonymous>:8357:77)
+        at eval (eval at eval (:7252:24), <anonymous>:4:49)
+        at eval (eval at evaluate (:377:30), <anonymous>:15:22)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+        at /work/tests/page/expect-misc.spec.ts:233:27
+
+    Error Context: test-results/expect-misc-toHaveJSProper-081f0-ested-when-a-parent-is-null-chromium-page/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveJSProperty(expected) failed
+
+    Locator: locator('div')
+    Expected: 42
+    Error: TypeError: Cannot read properties of null (reading 'amount')
+        at InjectedScript.expectSingleElement (<anonymous>:8458:32)
+        at InjectedScript.expect (<anonymous>:8357:77)
+        at eval (eval at eval (:7252:24), <anonymous>:4:49)
+        at eval (eval at evaluate (:377:30), <anonymous>:15:22)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+
+    Call log:
+      - Expect "toHaveJSProperty" locator('div') with timeout 5000ms
+      - waiting for locator('div')
+
+        at InjectedScript.expectSingleElement (<anonymous>:8458:32)
+        at InjectedScript.expect (<anonymous>:8357:77)
+        at eval (eval at eval (:7252:24), <anonymous>:4:49)
+        at eval (eval at evaluate (:377:30), <anonymous>:15:22)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+        at /work/tests/page/expect-misc.spec.ts:233:27
+
+    Error Context: test-results/expect-misc-toHaveJSProper-081f0-ested-when-a-parent-is-null-chromium-page-retry1/error-context.md
+
+    Retry #2 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveJSProperty(expected) failed
+
+    Locator: locator('div')
+    Expected: 42
+    Error: TypeError: Cannot read properties of null (reading 'amount')
+        at InjectedScript.expectSingleElement (<anonymous>:8458:32)
+        at InjectedScript.expect (<anonymous>:8357:77)
+        at eval (eval at eval (:7252:24), <anonymous>:4:49)
+        at eval (eval at evaluate (:377:30), <anonymous>:15:22)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+
+    Call log:
+      - Expect "toHaveJSProperty" locator('div') with timeout 5000ms
+      - waiting for locator('div')
+
+        at InjectedScript.expectSingleElement (<anonymous>:8458:32)
+        at InjectedScript.expect (<anonymous>:8357:77)
+        at eval (eval at eval (:7252:24), <anonymous>:4:49)
+        at eval (eval at evaluate (:377:30), <anonymous>:15:22)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+        at /work/tests/page/expect-misc.spec.ts:233:27
+
+    Error Context: test-results/expect-misc-toHaveJSProper-081f0-ested-when-a-parent-is-null-chromium-page-retry2/error-context.md
+
+    Retry #3 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveJSProperty(expected) failed
+
+    Locator: locator('div')
+    Expected: 42
+    Error: TypeError: Cannot read properties of null (reading 'amount')
+        at InjectedScript.expectSingleElement (<anonymous>:8458:32)
+        at InjectedScript.expect (<anonymous>:8357:77)
+        at eval (eval at eval (:7252:24), <anonymous>:4:49)
+        at eval (eval at evaluate (:377:30), <anonymous>:15:22)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+
+    Call log:
+      - Expect "toHaveJSProperty" locator('div') with timeout 5000ms
+      - waiting for locator('div')
+
+        at InjectedScript.expectSingleElement (<anonymous>:8458:32)
+        at InjectedScript.expect (<anonymous>:8357:77)
+        at eval (eval at eval (:7252:24), <anonymous>:4:49)
+        at eval (eval at evaluate (:377:30), <anonymous>:15:22)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+        at /work/tests/page/expect-misc.spec.ts:233:27
+
+    Error Context: test-results/expect-misc-toHaveJSProper-081f0-ested-when-a-parent-is-null-chromium-page-retry3/error-context.md
+
+  2) [chromium-page] › tests/page/expect-misc.spec.ts:236:3 › toHaveJSProperty › EX-332 fail nested when a parent stays null 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Received: undefined"
+    Received string:    "expect(locator).toHaveJSProperty(expected) failed·
+    Locator: locator('div')
+    Expected: 42
+    Error: TypeError: Cannot read properties of null (reading 'amount')
+        at InjectedScript.expectSingleElement (<anonymous>:8458:32)
+        at InjectedScript.expect (<anonymous>:8357:77)
+        at eval (eval at eval (:7252:24), <anonymous>:4:49)
+        at eval (eval at evaluate (:377:30), <anonymous>:15:22)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)·
+    Call log:
+      - Expect \"toHaveJSProperty\" locator('div') with timeout 500ms
+      - waiting for locator('div')
+    "
+
+      239 |     const locator = page.locator('div');
+      240 |     const error = await expect(locator).toHaveJSProperty('record.inner.amount', 42, { timeout: 500 }).catch(e => e);
+    > 241 |     expect(stripAnsi(error.message)).toContain(`Received: undefined`);
+          |                                      ^
+      242 |   });
+      243 | });
+      244 |
+        at /work/tests/page/expect-misc.spec.ts:241:38
+
+    Error Context: test-results/expect-misc-toHaveJSProper-68a23-ed-when-a-parent-stays-null-chromium-page/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Received: undefined"
+    Received string:    "expect(locator).toHaveJSProperty(expected) failed·
+    Locator: locator('div')
+    Expected: 42
+    Error: TypeError: Cannot read properties of null (reading 'amount')
+        at InjectedScript.expectSingleElement (<anonymous>:8458:32)
+        at InjectedScript.expect (<anonymous>:8357:77)
+        at eval (eval at eval (:7252:24), <anonymous>:4:49)
+        at eval (eval at evaluate (:377:30), <anonymous>:15:22)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)·
+    Call log:
+      - Expect \"toHaveJSProperty\" locator('div') with timeout 500ms
+      - waiting for locator('div')
+    "
+
+      239 |     const locator = page.locator('div');
+      240 |     const error = await expect(locator).toHaveJSProperty('record.inner.amount', 42, { timeout: 500 }).catch(e => e);
+    > 241 |     expect(stripAnsi(error.message)).toContain(`Received: undefined`);
+          |                                      ^
+      242 |   });
+      243 | });
+      244 |
+        at /work/tests/page/expect-misc.spec.ts:241:38
+
+    Error Context: test-results/expect-misc-toHaveJSProper-68a23-ed-when-a-parent-stays-null-chromium-page-retry1/error-context.md
+
+    Retry #2 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Received: undefined"
+    Received string:    "expect(locator).toHaveJSProperty(expected) failed·
+    Locator: locator('div')
+    Expected: 42
+    Error: TypeError: Cannot read properties of null (reading 'amount')
+        at InjectedScript.expectSingleElement (<anonymous>:8458:32)
+        at InjectedScript.expect (<anonymous>:8357:77)
+        at eval (eval at eval (:7252:24), <anonymous>:4:49)
+        at eval (eval at evaluate (:377:30), <anonymous>:15:22)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)·
+    Call log:
+      - Expect \"toHaveJSProperty\" locator('div') with timeout 500ms
+      - waiting for locator('div')
+    "
+
+      239 |     const locator = page.locator('div');
+      240 |     const error = await expect(locator).toHaveJSProperty('record.inner.amount', 42, { timeout: 500 }).catch(e => e);
+    > 241 |     expect(stripAnsi(error.message)).toContain(`Received: undefined`);
+          |                                      ^
+      242 |   });
+      243 | });
+      244 |
+        at /work/tests/page/expect-misc.spec.ts:241:38
+
+    Error Context: test-results/expect-misc-toHaveJSProper-68a23-ed-when-a-parent-stays-null-chromium-page-retry2/error-context.md
+
+    Retry #3 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Received: undefined"
+    Received string:    "expect(locator).toHaveJSProperty(expected) failed·
+    Locator: locator('div')
+    Expected: 42
+    Error: TypeError: Cannot read properties of null (reading 'amount')
+        at InjectedScript.expectSingleElement (<anonymous>:8458:32)
+        at InjectedScript.expect (<anonymous>:8357:77)
+        at eval (eval at eval (:7252:24), <anonymous>:4:49)
+        at eval (eval at evaluate (:377:30), <anonymous>:15:22)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)·
+    Call log:
+      - Expect \"toHaveJSProperty\" locator('div') with timeout 500ms
+      - waiting for locator('div')
+    "
+
+      239 |     const locator = page.locator('div');
+      240 |     const error = await expect(locator).toHaveJSProperty('record.inner.amount', 42, { timeout: 500 }).catch(e => e);
+    > 241 |     expect(stripAnsi(error.message)).toContain(`Received: undefined`);
+          |                                      ^
+      242 |   });
+      243 | });
+      244 |
+        at /work/tests/page/expect-misc.spec.ts:241:38
+
+    Error Context: test-results/expect-misc-toHaveJSProper-68a23-ed-when-a-parent-stays-null-chromium-page-retry3/error-context.md
+
+  2 failed
+    [chromium-page] › tests/page/expect-misc.spec.ts:226:3 › toHaveJSProperty › EX-331 retry nested when a parent is null 
+    [chromium-page] › tests/page/expect-misc.spec.ts:236:3 › toHaveJSProperty › EX-332 fail nested when a parent stays null 

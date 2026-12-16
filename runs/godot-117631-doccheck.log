@@ -1,0 +1,18 @@
+$ python3 doc/tools/make_rst.py --dry-run doc/classes modules platform
+Checking for errors in the XML class reference...
+Generating the RST class reference...
+Generating the index file...
+No warnings or errors found in the class reference XML.
+exit 0
+$ xmllint --noout --schema doc/class.xsd doc/classes/KinematicCollision2D.xml
+doc/classes/KinematicCollision2D.xml validates
+exit 0
+$ xmllint --noout --schema doc/class.xsd doc/classes/KinematicCollision3D.xml
+doc/classes/KinematicCollision3D.xml validates
+exit 0
+$ xmllint --noout --schema doc/class.xsd doc/classes/PhysicsTestMotionResult2D.xml
+doc/classes/PhysicsTestMotionResult2D.xml validates
+exit 0
+$ xmllint --noout --schema doc/class.xsd doc/classes/PhysicsTestMotionResult3D.xml
+doc/classes/PhysicsTestMotionResult3D.xml validates
+exit 0

@@ -1,0 +1,122 @@
+
+Running 1 test using 1 worker
+×××F
+
+  1) [chromium-page] › tests/page/to-match-aria-snapshot.spec.ts:1067:1 › AR-178 should match the active attribute 
+
+    Error: expect(locator).not.toMatchAriaSnapshot(expected) failed
+
+    Locator:  locator('body')
+    Expected: not "- button \"Save\" [active]"
+    Received: "- button \"Save\"
+    - button \"Cancel\""
+    Timeout:  1000ms
+
+    Call log:
+      - Expect "not toMatchAriaSnapshot" locator('body') with timeout 1000ms
+      - waiting for locator('body')
+        11 × locator resolved to <body>…</body>
+           - unexpected value "- button "Save"
+    - button "Cancel""
+
+
+      1072 |     - button "Cancel" [active]
+      1073 |   `);
+    > 1074 |   await expect(page.locator('body')).not.toMatchAriaSnapshot(`
+           |                                          ^
+      1075 |     - button "Save" [active]
+      1076 |   `, { timeout: 1000 });
+      1077 |   await expect(page.locator('body')).not.toMatchAriaSnapshot(`
+        at /work/tests/page/to-match-aria-snapshot.spec.ts:1074:42
+
+    Error Context: test-results/to-match-aria-snapshot-AR--0c245--match-the-active-attribute-chromium-page/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).not.toMatchAriaSnapshot(expected) failed
+
+    Locator:  locator('body')
+    Expected: not "- button \"Save\" [active]"
+    Received: "- button \"Save\"
+    - button \"Cancel\""
+    Timeout:  1000ms
+
+    Call log:
+      - Expect "not toMatchAriaSnapshot" locator('body') with timeout 1000ms
+      - waiting for locator('body')
+        11 × locator resolved to <body>…</body>
+           - unexpected value "- button "Save"
+    - button "Cancel""
+
+
+      1072 |     - button "Cancel" [active]
+      1073 |   `);
+    > 1074 |   await expect(page.locator('body')).not.toMatchAriaSnapshot(`
+           |                                          ^
+      1075 |     - button "Save" [active]
+      1076 |   `, { timeout: 1000 });
+      1077 |   await expect(page.locator('body')).not.toMatchAriaSnapshot(`
+        at /work/tests/page/to-match-aria-snapshot.spec.ts:1074:42
+
+    Error Context: test-results/to-match-aria-snapshot-AR--0c245--match-the-active-attribute-chromium-page-retry1/error-context.md
+
+    Retry #2 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).not.toMatchAriaSnapshot(expected) failed
+
+    Locator:  locator('body')
+    Expected: not "- button \"Save\" [active]"
+    Received: "- button \"Save\"
+    - button \"Cancel\""
+    Timeout:  1000ms
+
+    Call log:
+      - Expect "not toMatchAriaSnapshot" locator('body') with timeout 1000ms
+      - waiting for locator('body')
+        11 × locator resolved to <body>…</body>
+           - unexpected value "- button "Save"
+    - button "Cancel""
+
+
+      1072 |     - button "Cancel" [active]
+      1073 |   `);
+    > 1074 |   await expect(page.locator('body')).not.toMatchAriaSnapshot(`
+           |                                          ^
+      1075 |     - button "Save" [active]
+      1076 |   `, { timeout: 1000 });
+      1077 |   await expect(page.locator('body')).not.toMatchAriaSnapshot(`
+        at /work/tests/page/to-match-aria-snapshot.spec.ts:1074:42
+
+    Error Context: test-results/to-match-aria-snapshot-AR--0c245--match-the-active-attribute-chromium-page-retry2/error-context.md
+
+    Retry #3 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).not.toMatchAriaSnapshot(expected) failed
+
+    Locator:  locator('body')
+    Expected: not "- button \"Save\" [active]"
+    Received: "- button \"Save\"
+    - button \"Cancel\""
+    Timeout:  1000ms
+
+    Call log:
+      - Expect "not toMatchAriaSnapshot" locator('body') with timeout 1000ms
+      - waiting for locator('body')
+        11 × locator resolved to <body>…</body>
+           - unexpected value "- button "Save"
+    - button "Cancel""
+
+
+      1072 |     - button "Cancel" [active]
+      1073 |   `);
+    > 1074 |   await expect(page.locator('body')).not.toMatchAriaSnapshot(`
+           |                                          ^
+      1075 |     - button "Save" [active]
+      1076 |   `, { timeout: 1000 });
+      1077 |   await expect(page.locator('body')).not.toMatchAriaSnapshot(`
+        at /work/tests/page/to-match-aria-snapshot.spec.ts:1074:42
+
+    Error Context: test-results/to-match-aria-snapshot-AR--0c245--match-the-active-attribute-chromium-page-retry3/error-context.md
+
+  1 failed
+    [chromium-page] › tests/page/to-match-aria-snapshot.spec.ts:1067:1 › AR-178 should match the active attribute 

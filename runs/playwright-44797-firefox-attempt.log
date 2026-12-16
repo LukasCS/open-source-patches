@@ -1,0 +1,62 @@
+
+Running 1 test using 1 worker
+×××F
+
+  1) [firefox-page] › tests/page/to-match-aria-snapshot.spec.ts:1067:1 › AR-178 should match the active attribute 
+
+    Error: browserType.launch: Executable doesn't exist at /ms-playwright/firefox-1588/firefox/firefox
+    ╔═════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just updated to 1.67.0-next.      ║
+    ║ Please update docker image as well.                         ║
+    ║ -  current: mcr.microsoft.com/playwright:v1.66.0-noble      ║
+    ║ - required: mcr.microsoft.com/playwright:v1.67.0-next-noble ║
+    ║                                                             ║
+    ║ <3 Playwright Team                                          ║
+    ╚═════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/to-match-aria-snapshot-AR--0c245--match-the-active-attribute-firefox-page/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: browserType.launch: Executable doesn't exist at /ms-playwright/firefox-1588/firefox/firefox
+    ╔═════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just updated to 1.67.0-next.      ║
+    ║ Please update docker image as well.                         ║
+    ║ -  current: mcr.microsoft.com/playwright:v1.66.0-noble      ║
+    ║ - required: mcr.microsoft.com/playwright:v1.67.0-next-noble ║
+    ║                                                             ║
+    ║ <3 Playwright Team                                          ║
+    ╚═════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/to-match-aria-snapshot-AR--0c245--match-the-active-attribute-firefox-page-retry1/error-context.md
+
+    Retry #2 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: browserType.launch: Executable doesn't exist at /ms-playwright/firefox-1588/firefox/firefox
+    ╔═════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just updated to 1.67.0-next.      ║
+    ║ Please update docker image as well.                         ║
+    ║ -  current: mcr.microsoft.com/playwright:v1.66.0-noble      ║
+    ║ - required: mcr.microsoft.com/playwright:v1.67.0-next-noble ║
+    ║                                                             ║
+    ║ <3 Playwright Team                                          ║
+    ╚═════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/to-match-aria-snapshot-AR--0c245--match-the-active-attribute-firefox-page-retry2/error-context.md
+
+    Retry #3 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: browserType.launch: Executable doesn't exist at /ms-playwright/firefox-1588/firefox/firefox
+    ╔═════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just updated to 1.67.0-next.      ║
+    ║ Please update docker image as well.                         ║
+    ║ -  current: mcr.microsoft.com/playwright:v1.66.0-noble      ║
+    ║ - required: mcr.microsoft.com/playwright:v1.67.0-next-noble ║
+    ║                                                             ║
+    ║ <3 Playwright Team                                          ║
+    ╚═════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/to-match-aria-snapshot-AR--0c245--match-the-active-attribute-firefox-page-retry3/error-context.md
+
+  1 failed
+    [firefox-page] › tests/page/to-match-aria-snapshot.spec.ts:1067:1 › AR-178 should match the active attribute 

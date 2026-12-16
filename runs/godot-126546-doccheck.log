@@ -1,0 +1,9 @@
+$ python3 doc/tools/make_rst.py --dry-run doc/classes modules platform
+Checking for errors in the XML class reference...
+Generating the RST class reference...
+Generating the index file...
+No warnings or errors found in the class reference XML.
+exit 0
+$ xmllint --noout --schema doc/class.xsd doc/classes/bool.xml
+doc/classes/bool.xml validates
+exit 0

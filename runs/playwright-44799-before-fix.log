@@ -1,0 +1,52 @@
+
+> playwright-internal@1.67.0-next ttest
+> node ./tests/playwright-test/stable-test-runner/node_modules/@playwright/test/cli test --config=tests/playwright-test/playwright.config.ts tests/playwright-test/resolver.spec.ts -g .mts and .cts
+
+
+Running 1 test using 1 worker
+
+====== node /root/up/playwright/packages/playwright-test/cli.js test --workers=2
+Error: Cannot find package '@lib/util' imported from /root/up/playwright/test-results/resolver-should-respect-pa-2480e-s-and-cts-files-w-o-allowJs-playwright-test/a.test.mts
+Error: Cannot find module '@lib/util'
+Require stack:
+- /root/up/playwright/test-results/resolver-should-respect-pa-2480e-s-and-cts-files-w-o-allowJs-playwright-test/b.test.cts
+- /root/up/playwright/packages/playwright/lib/common/index.js
+- /root/up/playwright/packages/playwright/lib/program.js
+- /root/up/playwright/packages/playwright-test/cli.js
+
+   at b.test.cts:2
+
+  1 |
+> 2 |       const { foo } = require('@lib/util');
+    |                       ^
+  3 |       const { test, expect } = require('@playwright/test');
+  4 |       test('cts', ({}, testInfo) => {
+  5 |         expect(testInfo.project.name).toBe(foo);
+    at Object.<anonymous> (/root/up/playwright/test-results/resolver-should-respect-pa-2480e-s-and-cts-files-w-o-allowJs-playwright-test/b.test.cts:2:23)
+Error: No tests found
+
+
+=========================================
+  ✘  1 [playwright-test] › tests/playwright-test/resolver.spec.ts:491:1 › should respect path resolver for .mts and .cts files w/o allowJs (658ms)
+
+
+  1) [playwright-test] › tests/playwright-test/resolver.spec.ts:491:1 › should respect path resolver for .mts and .cts files w/o allowJs 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 0
+
+      518 |   });
+      519 |
+    > 520 |   expect(result.passed).toBe(2);
+          |                         ^
+      521 |   expect(result.exitCode).toBe(0);
+      522 | });
+      523 |
+        at /root/up/playwright/tests/playwright-test/resolver.spec.ts:520:25
+
+    Error Context: test-results/resolver-should-respect-pa-2480e-s-and-cts-files-w-o-allowJs-playwright-test/error-context.md
+
+  1 failed
+    [playwright-test] › tests/playwright-test/resolver.spec.ts:491:1 › should respect path resolver for .mts and .cts files w/o allowJs 
