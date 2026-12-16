@@ -1,9 +1,10 @@
 // Takes the 1280x800 screenshots in shots/ from the real page served locally.
 import { chromium } from 'playwright';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { serve } from './serve.mjs';
 
-const here = path.dirname(new URL(import.meta.url).pathname);
+const here = path.dirname(fileURLToPath(import.meta.url));
 const { server, url } = await serve(path.resolve(here, '..', 'site'));
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, colorScheme: 'light' });

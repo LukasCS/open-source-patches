@@ -23,7 +23,7 @@ BEFORE = {
 
 def exits():
     out = {}
-    for line in (ROOT / "runs" / "rerun-summary.txt").read_text().splitlines():
+    for line in (ROOT / "runs" / "rerun-summary.txt").read_text(encoding="utf-8").splitlines():
         m = re.match(r"(.+): exit (\d+)$", line.strip())
         if m:
             out[m.group(1)] = int(m.group(2))
@@ -43,7 +43,7 @@ def first_error(text):
 
 
 def result(run, ex):
-    log = (ROOT / run["log"]).read_text(errors="replace")
+    log = (ROOT / run["log"]).read_text(encoding="utf-8", errors="replace")
     kind = run["kind"]
     if kind == "pw":
         c = pw_counts(log)
@@ -87,10 +87,10 @@ def result(run, ex):
 
 
 def build():
-    src = json.loads((ROOT / "data" / "issues.source.json").read_text())
-    check = {r["number"]: r for r in map(json.loads, (ROOT / "data" / "issue-check-2026-12-16.jsonl").read_text().splitlines())}
+    src = json.loads((ROOT / "data" / "issues.source.json").read_text(encoding="utf-8"))
+    check = {r["number"]: r for r in map(json.loads, (ROOT / "data" / "issue-check-2026-12-16.jsonl").read_text(encoding="utf-8").splitlines())}
     ex = exits()
-    status = json.loads((ROOT / "data" / "status.json").read_text())
+    status = json.loads((ROOT / "data" / "status.json").read_text(encoding="utf-8"))
     out_issues = []
     shutil.rmtree(SITE / "patches", ignore_errors=True)
     for it in src["issues"]:
@@ -115,7 +115,7 @@ def build():
     data = {"checked": src["checked"], "search": src["search"], "projects_without_patch": src["projects_without_patch"],
             "issues": out_issues}
     (SITE / "data").mkdir(exist_ok=True)
-    (SITE / "data" / "issues.json").write_text(json.dumps(data, indent=1) + "\n")
+    (SITE / "data" / "issues.json").write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8", newline="\n")
     return data
 
 

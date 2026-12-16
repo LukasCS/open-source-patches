@@ -2,9 +2,10 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { serve } from './serve.mjs';
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', 'site');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'site');
 const data = JSON.parse(fs.readFileSync(path.join(root, 'data', 'issues.json'), 'utf8'));
 let failed = 0;
 const check = (name, ok, detail = '') => { if (!ok) failed++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? `  (${detail})` : ''}`); };

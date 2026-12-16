@@ -14,6 +14,36 @@ import re
 import subprocess
 import sys
 
+# Windows: npm and npx are .cmd files that subprocess finds only by full path, and program
+# output is UTF-8 while Python reads it as the Windows code page by default.
+if sys.platform == "win32":
+    import shutil as _shutil
+    _subprocess_run = subprocess.run
+    _subprocess_popen = subprocess.Popen
+
+    def _win_args(cmd, kw):
+        if isinstance(cmd, (list, tuple)) and cmd and not kw.get("shell"):
+            found = _shutil.which(str(cmd[0]))
+            if found:
+                cmd = [found, *cmd[1:]]
+        if kw.get("text") or kw.get("universal_newlines"):
+            kw.setdefault("encoding", "utf-8")
+            kw.setdefault("errors", "replace")
+        return cmd, kw
+
+    def _run(cmd, *args, **kw):
+        cmd, kw = _win_args(cmd, kw)
+        return _subprocess_run(cmd, *args, **kw)
+
+    class _Popen(_subprocess_popen):
+        def __init__(self, cmd, *args, **kw):
+            cmd, kw = _win_args(cmd, kw)
+            super().__init__(cmd, *args, **kw)
+
+    subprocess.run = _run
+    subprocess.Popen = _Popen
+
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import build_site  # noqa: E402
@@ -40,7 +70,7 @@ def main():
     ap.add_argument("--godot-repo", default=UPSTREAM["Godot"], help="URL or local path to fetch from")
     a = ap.parse_args()
 
-    src = json.loads((ROOT / "data" / "issues.source.json").read_text())
+    src = json.loads((ROOT / "data" / "issues.source.json").read_text(encoding="utf-8"))
     issues = src["issues"]
     dirs = sorted(p.name for p in (ROOT / "patches").iterdir() if p.is_dir())
     want = sorted(f"{i['project'].lower()}-{i['number']}" for i in issues)
@@ -50,13 +80,13 @@ def main():
     check("each folder has exactly one patch file and a PR.md",
           all(len(p) == 1 for p in patches.values()) and all((ROOT / "patches" / d / "PR.md").exists() for d in dirs))
 
-    authors = {re.search(r"^From: (.+)$", p[0].read_text(), re.M).group(1) for p in patches.values()}
+    authors = {re.search(r"^From: (.+)$", p[0].read_text(encoding="utf-8"), re.M).group(1) for p in patches.values()}
     check("every patch is authored by LukasCS with the GitHub no-reply address", authors == {AUTHOR}, ", ".join(authors))
 
     bad = []
     for d, p in patches.items():
         n = d.split("-")[1]
-        text = p[0].read_text() + (ROOT / "patches" / d / "PR.md").read_text()
+        text = p[0].read_text(encoding="utf-8") + (ROOT / "patches" / d / "PR.md").read_text(encoding="utf-8")
         if f"Fixes #{n}" not in text and f"Closes #{n}" not in text:
             bad.append(d)
     check("each patch or its pull request text names its own issue (Fixes #N or Closes #N)", not bad, ", ".join(bad) or "10 of 10")
@@ -64,17 +94,17 @@ def main():
     files = [p for p in ROOT.rglob("*") if p.is_file() and ".git" not in p.parts and "node_modules" not in p.parts
              and ".upstream" not in p.parts and p.suffix not in {".png"}]
     attribution = [str(p.relative_to(ROOT)) for p in files
-                   if re.search("co-" "authored-by|gener" "ated with|gener" "ated by", p.read_text(errors="ignore"), re.I)]
+                   if re.search("co-" "authored-by|gener" "ated with|gener" "ated by", p.read_text(encoding="utf-8", errors="ignore"), re.I)]
     check("no attribution or co-author lines in any file", not attribution,
           ", ".join(attribution) or f"{len(files)} files read")
     emails = set()
     for p in files:
-        emails |= set(re.findall(r"[\w.+-]+@[\w-]+\.[\w.]+", p.read_text(errors="ignore")))
+        emails |= set(re.findall(r"[\w.+-]+@[\w-]+\.[\w.]+", p.read_text(encoding="utf-8", errors="ignore")))
     emails = {e for e in emails if not e.endswith("users.noreply.github.com") and not re.match(r"\d", e.split("@")[1])}
     check("no e-mail address other than the GitHub no-reply address", not emails, ", ".join(sorted(emails)) or "none found")
 
     built = build_site.build()
-    on_disk = json.loads((ROOT / "site" / "data" / "issues.json").read_text())
+    on_disk = json.loads((ROOT / "site" / "data" / "issues.json").read_text(encoding="utf-8"))
     check("site/data/issues.json is rebuilt from the saved logs without differences", built == on_disk)
     runs = [r for i in built["issues"] for r in i["runs"]]
     passed = sum(r["result"].startswith("pass") for r in runs)
