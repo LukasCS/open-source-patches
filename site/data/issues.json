@@ -1,0 +1,575 @@
+{
+ "checked": "2026-12-16",
+ "search": [
+  "On 2026-12-16 the GitHub search API found open issues labelled \"good first issue\" or \"help wanted\" only in Ollama: #12954 and #10333 (each already had 8 or more open pull requests) and #4072 (assigned). None of them was free to take.",
+  "Playwright had 27 open issues and none carried those labels. FastAPI had 1 open issue (its roadmap); it takes questions and bug reports in GitHub Discussions. Godot had none with those labels.",
+  "So the ten below are small open issues with no assignee and no pull request that mentions them, chosen because each has a clear, testable fix. None of them carries a beginner label; the labels each issue had on 2026-12-16 are shown."
+ ],
+ "projects_without_patch": [
+  {
+   "project": "FastAPI",
+   "reason": "Its only open issue on 2026-12-16 was the roadmap; bugs and questions go to GitHub Discussions, which this search did not cover."
+  },
+  {
+   "project": "Ollama",
+   "reason": "Its 3 beginner-labelled issues were taken (two with 8 or more open pull requests each, one assigned). Of the 100 newest bug reports, every small one already had a pull request; the rest needed specific GPUs or the hosted service."
+  }
+ ],
+ "issues": [
+  {
+   "project": "Playwright",
+   "number": 44799,
+   "title": "[Bug]: Test discovery skips tsconfig paths for .mts and .cts imports",
+   "url": "https://github.com/microsoft/playwright/issues/44799",
+   "labels": [],
+   "state_checked": "open",
+   "assignees": [],
+   "pull_requests_mentioning": 0,
+   "comments": 1,
+   "kind": "code fix with test",
+   "change": "Treats .mts and .cts files as TypeScript in the test runner's transform, so tsconfig paths apply to them without allowJs.",
+   "files": [
+    "packages/playwright/src/transform/transform.ts",
+    "tests/playwright-test/resolver.spec.ts"
+   ],
+   "base_commit": "780888d4ffb6a553fc81089ef3aaa36639bfc176",
+   "run_date": "2026-12-16",
+   "runs": [
+    {
+     "what": "New test without the source change (must fail)",
+     "command": "npm run ttest -- tests/playwright-test/resolver.spec.ts -g \".mts and .cts\"",
+     "result": "pass: the new test failed without the change (1 failed; Expected: 2 Received: 0)",
+     "log": "runs/playwright-44799-before-fix.log"
+    },
+    {
+     "what": "resolver.spec.ts with the change",
+     "command": "npm run ttest -- tests/playwright-test/resolver.spec.ts",
+     "result": "pass: 35 passed, 0 failed",
+     "log": "runs/playwright-44799-with-fix.log"
+    },
+    {
+     "what": "ESLint on the changed files",
+     "command": "npx eslint <changed .ts files>",
+     "result": "pass: exit code 0",
+     "log": "runs/playwright-44799-eslint.log"
+    }
+   ],
+   "not_run": [
+    "Windows and macOS: only Linux was available.",
+    "The full lint and type check (npm run flint) and the full test-runner suite (npm run ttest): only resolver.spec.ts and the changed file were checked."
+   ],
+   "before_opening": [
+    "Comment on the issue and wait until a maintainer assigns it or approves a community fix (CONTRIBUTING.md).",
+    "Read the issue's comments; they were not read when the patch was made.",
+    "Sign Microsoft's contributor license agreement when the bot asks."
+   ],
+   "patch": "patches/playwright-44799/0001-fix-test-runner-apply-tsconfig-paths-to-.mts-and-.ct.patch",
+   "pr_text": "patches/playwright-44799/PR.md",
+   "status": "prepared",
+   "pr_url": null
+  },
+  {
+   "project": "Playwright",
+   "number": 44794,
+   "title": "[Bug]: A wildcard tsconfig path can override an exact import alias",
+   "url": "https://github.com/microsoft/playwright/issues/44794",
+   "labels": [],
+   "state_checked": "open",
+   "assignees": [],
+   "pull_requests_mentioning": 0,
+   "comments": 0,
+   "kind": "code fix with test",
+   "change": "Gives an exact tsconfig paths key (no *) precedence over a wildcard key with the same prefix, as TypeScript does.",
+   "files": [
+    "packages/playwright/src/transform/transform.ts",
+    "tests/playwright-test/resolver.spec.ts"
+   ],
+   "base_commit": "780888d4ffb6a553fc81089ef3aaa36639bfc176",
+   "run_date": "2026-12-16",
+   "runs": [
+    {
+     "what": "New test without the source change (must fail)",
+     "command": "npm run ttest -- tests/playwright-test/resolver.spec.ts -g \"exact path key\"",
+     "result": "pass: the new test failed without the change (1 failed; Expected: \"button\" Received: \"index\")",
+     "log": "runs/playwright-44794-before-fix.log"
+    },
+    {
+     "what": "resolver.spec.ts with the change",
+     "command": "npm run ttest -- tests/playwright-test/resolver.spec.ts",
+     "result": "pass: 35 passed, 0 failed",
+     "log": "runs/playwright-44794-with-fix.log"
+    },
+    {
+     "what": "ESLint on the changed files",
+     "command": "npx eslint <changed .ts files>",
+     "result": "pass: exit code 0",
+     "log": "runs/playwright-44794-eslint.log"
+    }
+   ],
+   "not_run": [
+    "Windows and macOS: only Linux was available.",
+    "The full lint and type check (npm run flint) and the full test-runner suite (npm run ttest): only resolver.spec.ts and the changed file were checked."
+   ],
+   "before_opening": [
+    "Comment on the issue and wait until a maintainer assigns it or approves a community fix (CONTRIBUTING.md).",
+    "Read the issue's comments; they were not read when the patch was made.",
+    "Sign Microsoft's contributor license agreement when the bot asks."
+   ],
+   "patch": "patches/playwright-44794/0001-fix-test-runner-prefer-an-exact-tsconfig-path-key-ov.patch",
+   "pr_text": "patches/playwright-44794/PR.md",
+   "status": "prepared",
+   "pr_url": null
+  },
+  {
+   "project": "Playwright",
+   "number": 44800,
+   "title": "[Bug]: toHaveJSProperty stops retrying when a parent property is null",
+   "url": "https://github.com/microsoft/playwright/issues/44800",
+   "labels": [],
+   "state_checked": "open",
+   "assignees": [],
+   "pull_requests_mentioning": 0,
+   "comments": 1,
+   "kind": "code fix with test",
+   "change": "toHaveJSProperty keeps retrying when a parent property on the path is null, instead of failing at once with a TypeError.",
+   "files": [
+    "packages/injected/src/injectedScript.ts",
+    "tests/page/expect-misc.spec.ts",
+    "tests/registry.md"
+   ],
+   "base_commit": "780888d4ffb6a553fc81089ef3aaa36639bfc176",
+   "run_date": "2026-12-16",
+   "runs": [
+    {
+     "what": "New tests EX-331 and EX-332 without the source change, Chromium (must fail)",
+     "command": "npx playwright test --config=tests/library/playwright.config.ts --project=chromium-page tests/page/expect-misc.spec.ts -g \"EX-33[12]\"",
+     "result": "pass: the new test failed without the change (2 failed; TypeError: Cannot read properties of null (reading 'amount'))",
+     "log": "runs/playwright-44800-before-fix.log"
+    },
+    {
+     "what": "expect-misc.spec.ts with the change, Chromium",
+     "command": "npx playwright test --config=tests/library/playwright.config.ts --project=chromium-page tests/page/expect-misc.spec.ts",
+     "result": "pass: 66 passed, 0 failed",
+     "log": "runs/playwright-44800-with-fix.log"
+    },
+    {
+     "what": "Test registry check (every test ID listed in tests/registry.md)",
+     "command": "npm run test -- --list --reporter=./tests/config/registryReporter.ts",
+     "result": "pass: exit code 0",
+     "log": "runs/playwright-44800-registry.log"
+    },
+    {
+     "what": "ESLint on the changed files",
+     "command": "npx eslint <changed .ts files>",
+     "result": "pass: exit code 0",
+     "log": "runs/playwright-44800-eslint.log"
+    }
+   ],
+   "not_run": [
+    "The same test in Firefox and WebKit: the browser builds in the Playwright image (Firefox 1586) do not match the ones this Playwright commit pins (Firefox 1588), and downloading browsers from cdn.playwright.dev was refused by this workspace's network.",
+    "Windows and macOS: only Linux was available.",
+    "The full lint and type check (npm run flint) and the full test suites: only the changed files and the changed spec files were checked."
+   ],
+   "before_opening": [
+    "Comment on the issue and wait until a maintainer assigns it or approves a community fix (CONTRIBUTING.md).",
+    "Read the issue's comments; they were not read when the patch was made.",
+    "Sign Microsoft's contributor license agreement when the bot asks."
+   ],
+   "patch": "patches/playwright-44800/0001-fix-expect-keep-retrying-toHaveJSProperty-when-a-par.patch",
+   "pr_text": "patches/playwright-44800/PR.md",
+   "status": "prepared",
+   "pr_url": null
+  },
+  {
+   "project": "Playwright",
+   "number": 44797,
+   "title": "[Bug]: toMatchAriaSnapshot accepts [active] on an unfocused button",
+   "url": "https://github.com/microsoft/playwright/issues/44797",
+   "labels": [],
+   "state_checked": "open",
+   "assignees": [],
+   "pull_requests_mentioning": 0,
+   "comments": 0,
+   "kind": "code fix with test",
+   "change": "toMatchAriaSnapshot compares the [active] attribute, so a snapshot with [active] no longer matches an element that does not have focus.",
+   "files": [
+    "packages/injected/src/ariaSnapshot.ts",
+    "tests/page/to-match-aria-snapshot.spec.ts",
+    "tests/registry.md"
+   ],
+   "base_commit": "780888d4ffb6a553fc81089ef3aaa36639bfc176",
+   "run_date": "2026-12-16",
+   "runs": [
+    {
+     "what": "New test AR-178 without the source change, Chromium (must fail)",
+     "command": "npx playwright test --config=tests/library/playwright.config.ts --project=chromium-page tests/page/to-match-aria-snapshot.spec.ts -g AR-178",
+     "result": "pass: the new test failed without the change (1 failed; Expected: not \"- button \\\"Save\\\" [active]\" Received: \"- button \\\"Save\\\")",
+     "log": "runs/playwright-44797-before-fix.log"
+    },
+    {
+     "what": "to-match-aria-snapshot.spec.ts with the change, Chromium",
+     "command": "npx playwright test --config=tests/library/playwright.config.ts --project=chromium-page tests/page/to-match-aria-snapshot.spec.ts",
+     "result": "pass: 39 passed, 0 failed",
+     "log": "runs/playwright-44797-with-fix.log"
+    },
+    {
+     "what": "Same test in Firefox (attempt)",
+     "command": "npx playwright test --config=tests/library/playwright.config.ts --project=firefox-page tests/page/to-match-aria-snapshot.spec.ts -g AR-178",
+     "result": "not run: browser build firefox-1588 is not in the image",
+     "log": "runs/playwright-44797-firefox-attempt.log"
+    },
+    {
+     "what": "Test registry check (every test ID listed in tests/registry.md)",
+     "command": "npm run test -- --list --reporter=./tests/config/registryReporter.ts",
+     "result": "pass: exit code 0",
+     "log": "runs/playwright-44797-registry.log"
+    },
+    {
+     "what": "ESLint on the changed files",
+     "command": "npx eslint <changed .ts files>",
+     "result": "pass: exit code 0",
+     "log": "runs/playwright-44797-eslint.log"
+    }
+   ],
+   "not_run": [
+    "The same test in Firefox and WebKit: the browser builds in the Playwright image (Firefox 1586) do not match the ones this Playwright commit pins (Firefox 1588), and downloading browsers from cdn.playwright.dev was refused by this workspace's network.",
+    "Windows and macOS: only Linux was available.",
+    "The full lint and type check (npm run flint) and the full test suites: only the changed files and the changed spec files were checked."
+   ],
+   "before_opening": [
+    "Comment on the issue and wait until a maintainer assigns it or approves a community fix (CONTRIBUTING.md).",
+    "Read the issue's comments; they were not read when the patch was made.",
+    "Sign Microsoft's contributor license agreement when the bot asks."
+   ],
+   "patch": "patches/playwright-44797/0001-fix-expect-check-the-active-attribute-in-toMatchAria.patch",
+   "pr_text": "patches/playwright-44797/PR.md",
+   "status": "prepared",
+   "pr_url": null
+  },
+  {
+   "project": "Godot",
+   "number": 117631,
+   "title": "Doc: get_travel() description incorrectly uses \"before\" instead of \"after\"",
+   "url": "https://github.com/godotengine/godot/issues/117631",
+   "labels": [
+    "bug",
+    "discussion",
+    "documentation",
+    "topic:physics"
+   ],
+   "state_checked": "open",
+   "assignees": [],
+   "pull_requests_mentioning": 0,
+   "comments": 3,
+   "kind": "documentation change",
+   "change": "Corrects get_travel(): it returns the motion made up to the collision, including recovery out of an overlap, and points to get_remainder() for the rest.",
+   "files": [
+    "doc/classes/KinematicCollision2D.xml",
+    "doc/classes/KinematicCollision3D.xml",
+    "doc/classes/PhysicsTestMotionResult2D.xml",
+    "doc/classes/PhysicsTestMotionResult3D.xml"
+   ],
+   "base_commit": "4e91a806c8bd3b28659ab27f64f79a7e8697b58c",
+   "run_date": "2026-12-16",
+   "runs": [
+    {
+     "what": "Class reference checker (make_rst.py, the check Godot's CI runs)",
+     "command": "python3 doc/tools/make_rst.py --dry-run doc/classes modules platform",
+     "result": "pass: no warnings or errors",
+     "log": "runs/godot-117631-doccheck.log"
+    },
+    {
+     "what": "XML schema check of KinematicCollision2D.xml",
+     "command": "xmllint --noout --schema doc/class.xsd doc/classes/KinematicCollision2D.xml",
+     "result": "pass: validates",
+     "log": "runs/godot-117631-doccheck.log"
+    },
+    {
+     "what": "XML schema check of KinematicCollision3D.xml",
+     "command": "xmllint --noout --schema doc/class.xsd doc/classes/KinematicCollision3D.xml",
+     "result": "pass: validates",
+     "log": "runs/godot-117631-doccheck.log"
+    },
+    {
+     "what": "XML schema check of PhysicsTestMotionResult2D.xml",
+     "command": "xmllint --noout --schema doc/class.xsd doc/classes/PhysicsTestMotionResult2D.xml",
+     "result": "pass: validates",
+     "log": "runs/godot-117631-doccheck.log"
+    },
+    {
+     "what": "XML schema check of PhysicsTestMotionResult3D.xml",
+     "command": "xmllint --noout --schema doc/class.xsd doc/classes/PhysicsTestMotionResult3D.xml",
+     "result": "pass: validates",
+     "log": "runs/godot-117631-doccheck.log"
+    }
+   ],
+   "not_run": [
+    "Building the engine and running its unit tests: the SCons build stops with 'The Python zstandard module is needed', and that package was not installed (installing what a project lists waits for Lukas's yes).",
+    "Seeing the changed page in the editor's built-in help or on docs.godotengine.org: only the XML checker and the RST generator in dry-run mode were run."
+   ],
+   "before_opening": [
+    "Read the issue's comments; they were not read when the patch was made.",
+    "Godot's pull request template asks that AI use be disclosed; decide what to write there.",
+    "Target the master branch."
+   ],
+   "patch": "patches/godot-117631/0001-Clarify-what-get_travel-returns-in-collision-results.patch",
+   "pr_text": "patches/godot-117631/PR.md",
+   "status": "prepared",
+   "pr_url": null
+  },
+  {
+   "project": "Godot",
+   "number": 124472,
+   "title": "Gradient's point can't set to 1 for GradientTexture2D",
+   "url": "https://github.com/godotengine/godot/issues/124472",
+   "labels": [
+    "documentation",
+    "topic:gui"
+   ],
+   "state_checked": "open",
+   "assignees": [],
+   "pull_requests_mentioning": 0,
+   "comments": 2,
+   "kind": "documentation change",
+   "change": "Says that a new Gradient has two points (black at 0.0, white at 1.0) and that add_point() does not replace a point with the same offset.",
+   "files": [
+    "doc/classes/Gradient.xml"
+   ],
+   "base_commit": "4e91a806c8bd3b28659ab27f64f79a7e8697b58c",
+   "run_date": "2026-12-16",
+   "runs": [
+    {
+     "what": "Class reference checker (make_rst.py, the check Godot's CI runs)",
+     "command": "python3 doc/tools/make_rst.py --dry-run doc/classes modules platform",
+     "result": "pass: no warnings or errors",
+     "log": "runs/godot-124472-doccheck.log"
+    },
+    {
+     "what": "XML schema check of Gradient.xml",
+     "command": "xmllint --noout --schema doc/class.xsd doc/classes/Gradient.xml",
+     "result": "pass: validates",
+     "log": "runs/godot-124472-doccheck.log"
+    }
+   ],
+   "not_run": [
+    "Building the engine and running its unit tests: the SCons build stops with 'The Python zstandard module is needed', and that package was not installed (installing what a project lists waits for Lukas's yes).",
+    "Seeing the changed page in the editor's built-in help or on docs.godotengine.org: only the XML checker and the RST generator in dry-run mode were run."
+   ],
+   "before_opening": [
+    "Read the issue's comments; they were not read when the patch was made.",
+    "Godot's pull request template asks that AI use be disclosed; decide what to write there.",
+    "Target the master branch."
+   ],
+   "patch": "patches/godot-124472/0001-Document-the-default-points-of-Gradient-and-duplicat.patch",
+   "pr_text": "patches/godot-124472/PR.md",
+   "status": "prepared",
+   "pr_url": null
+  },
+  {
+   "project": "Godot",
+   "number": 126546,
+   "title": "Compound-assignment operators `|=` and `&=` do not work",
+   "url": "https://github.com/godotengine/godot/issues/126546",
+   "labels": [
+    "topic:gdscript",
+    "documentation"
+   ],
+   "state_checked": "open",
+   "assignees": [],
+   "pull_requests_mentioning": 0,
+   "comments": 4,
+   "kind": "documentation change",
+   "change": "Says that |, &, ^ and |=, &=, ^= work only on int in GDScript, and shows or/and for bool values.",
+   "files": [
+    "doc/classes/bool.xml"
+   ],
+   "base_commit": "4e91a806c8bd3b28659ab27f64f79a7e8697b58c",
+   "run_date": "2026-12-16",
+   "runs": [
+    {
+     "what": "Class reference checker (make_rst.py, the check Godot's CI runs)",
+     "command": "python3 doc/tools/make_rst.py --dry-run doc/classes modules platform",
+     "result": "pass: no warnings or errors",
+     "log": "runs/godot-126546-doccheck.log"
+    },
+    {
+     "what": "XML schema check of bool.xml",
+     "command": "xmllint --noout --schema doc/class.xsd doc/classes/bool.xml",
+     "result": "pass: validates",
+     "log": "runs/godot-126546-doccheck.log"
+    }
+   ],
+   "not_run": [
+    "Building the engine and running its unit tests: the SCons build stops with 'The Python zstandard module is needed', and that package was not installed (installing what a project lists waits for Lukas's yes).",
+    "Seeing the changed page in the editor's built-in help or on docs.godotengine.org: only the XML checker and the RST generator in dry-run mode were run."
+   ],
+   "before_opening": [
+    "Read the issue's comments; they were not read when the patch was made.",
+    "Godot's pull request template asks that AI use be disclosed; decide what to write there.",
+    "Target the master branch."
+   ],
+   "patch": "patches/godot-126546/0001-Document-that-bitwise-operators-do-not-work-with-boo.patch",
+   "pr_text": "patches/godot-126546/PR.md",
+   "status": "prepared",
+   "pr_url": null
+  },
+  {
+   "project": "Godot",
+   "number": 122177,
+   "title": "Attenuation filter still has effect when attenuation is disabled or shouldn't apply",
+   "url": "https://github.com/godotengine/godot/issues/122177",
+   "labels": [
+    "discussion",
+    "documentation",
+    "topic:audio",
+    "topic:3d"
+   ],
+   "state_checked": "open",
+   "assignees": [],
+   "pull_requests_mentioning": 0,
+   "comments": 1,
+   "kind": "documentation change",
+   "change": "Says that the attenuation filter follows the volume that reaches the listener (volume_db and max_distance), so it can act with attenuation disabled, and how to turn it off.",
+   "files": [
+    "doc/classes/AudioStreamPlayer3D.xml"
+   ],
+   "base_commit": "4e91a806c8bd3b28659ab27f64f79a7e8697b58c",
+   "run_date": "2026-12-16",
+   "runs": [
+    {
+     "what": "Class reference checker (make_rst.py, the check Godot's CI runs)",
+     "command": "python3 doc/tools/make_rst.py --dry-run doc/classes modules platform",
+     "result": "pass: no warnings or errors",
+     "log": "runs/godot-122177-doccheck.log"
+    },
+    {
+     "what": "XML schema check of AudioStreamPlayer3D.xml",
+     "command": "xmllint --noout --schema doc/class.xsd doc/classes/AudioStreamPlayer3D.xml",
+     "result": "pass: validates",
+     "log": "runs/godot-122177-doccheck.log"
+    }
+   ],
+   "not_run": [
+    "Building the engine and running its unit tests: the SCons build stops with 'The Python zstandard module is needed', and that package was not installed (installing what a project lists waits for Lukas's yes).",
+    "Listening to the sound in a running engine: the explanation comes from reading audio_stream_player_3d.cpp.",
+    "Seeing the changed page in the editor's built-in help or on docs.godotengine.org: only the XML checker and the RST generator in dry-run mode were run."
+   ],
+   "before_opening": [
+    "Read the issue's comments; they were not read when the patch was made.",
+    "Godot's pull request template asks that AI use be disclosed; decide what to write there.",
+    "Target the master branch."
+   ],
+   "patch": "patches/godot-122177/0001-Document-when-the-AudioStreamPlayer3D-attenuation-fi.patch",
+   "pr_text": "patches/godot-122177/PR.md",
+   "status": "prepared",
+   "pr_url": null
+  },
+  {
+   "project": "Godot",
+   "number": 119628,
+   "title": "Logger does not behave as documented.",
+   "url": "https://github.com/godotengine/godot/issues/119628",
+   "labels": [
+    "enhancement",
+    "discussion",
+    "topic:core",
+    "documentation"
+   ],
+   "state_checked": "open",
+   "assignees": [],
+   "pull_requests_mentioning": 0,
+   "comments": 2,
+   "kind": "documentation change",
+   "change": "Says what Logger._log_error() receives for push_error() and push_warning(): the engine's function, file and line, the message in code, an empty rationale.",
+   "files": [
+    "doc/classes/Logger.xml"
+   ],
+   "base_commit": "4e91a806c8bd3b28659ab27f64f79a7e8697b58c",
+   "run_date": "2026-12-16",
+   "runs": [
+    {
+     "what": "Class reference checker (make_rst.py, the check Godot's CI runs)",
+     "command": "python3 doc/tools/make_rst.py --dry-run doc/classes modules platform",
+     "result": "pass: no warnings or errors",
+     "log": "runs/godot-119628-doccheck.log"
+    },
+    {
+     "what": "XML schema check of Logger.xml",
+     "command": "xmllint --noout --schema doc/class.xsd doc/classes/Logger.xml",
+     "result": "pass: validates",
+     "log": "runs/godot-119628-doccheck.log"
+    }
+   ],
+   "not_run": [
+    "Building the engine and running its unit tests: the SCons build stops with 'The Python zstandard module is needed', and that package was not installed (installing what a project lists waits for Lukas's yes).",
+    "Seeing the changed page in the editor's built-in help or on docs.godotengine.org: only the XML checker and the RST generator in dry-run mode were run."
+   ],
+   "before_opening": [
+    "Read the issue's comments; they were not read when the patch was made.",
+    "Godot's pull request template asks that AI use be disclosed; decide what to write there.",
+    "Target the master branch."
+   ],
+   "patch": "patches/godot-119628/0001-Document-the-Logger._log_error-parameters-for-push_e.patch",
+   "pr_text": "patches/godot-119628/PR.md",
+   "status": "prepared",
+   "pr_url": null
+  },
+  {
+   "project": "Godot",
+   "number": 117799,
+   "title": "RegEx bug: does not match lookaheads with patterns that could match more than 255 characters",
+   "url": "https://github.com/godotengine/godot/issues/117799",
+   "labels": [
+    "discussion",
+    "topic:core",
+    "documentation",
+    "topic:thirdparty"
+   ],
+   "state_checked": "open",
+   "assignees": [],
+   "pull_requests_mentioning": 0,
+   "comments": 2,
+   "kind": "documentation change with unit test",
+   "change": "Says that a RegEx lookbehind can match at most 255 characters and that compile() fails beyond that; adds a unit test for the limit.",
+   "files": [
+    "doc/classes/RegEx.xml",
+    "tests/core/string/test_regex.cpp"
+   ],
+   "base_commit": "4e91a806c8bd3b28659ab27f64f79a7e8697b58c",
+   "run_date": "2026-12-16",
+   "runs": [
+    {
+     "what": "Class reference checker (make_rst.py, the check Godot's CI runs)",
+     "command": "python3 doc/tools/make_rst.py --dry-run doc/classes modules platform",
+     "result": "pass: no warnings or errors",
+     "log": "runs/godot-117799-doccheck.log"
+    },
+    {
+     "what": "XML schema check of RegEx.xml",
+     "command": "xmllint --noout --schema doc/class.xsd doc/classes/RegEx.xml",
+     "result": "pass: validates",
+     "log": "runs/godot-117799-doccheck.log"
+    },
+    {
+     "what": "PCRE2 10.49 from Godot's thirdparty folder, built with Godot's defines: which lookbehinds compile",
+     "command": "patches/godot-117799/pcre-probe/build_and_run.sh <godot checkout>",
+     "result": "pass: 255 characters compiles and matches; 256 and .* fail to compile; a 1000-character lookahead matches",
+     "log": "runs/godot-117799-pcre-probe.log"
+    }
+   ],
+   "not_run": [
+    "The new unit test in tests/core/string/test_regex.cpp: it needs the engine build, which stops with 'The Python zstandard module is needed' (package not installed without Lukas's yes). The same PCRE2 behaviour was checked with the small C program instead.",
+    "Seeing the changed page in the editor's built-in help or on docs.godotengine.org: only the XML checker and the RST generator in dry-run mode were run."
+   ],
+   "before_opening": [
+    "Read the issue's comments; they were not read when the patch was made.",
+    "Godot's pull request template asks that AI use be disclosed; decide what to write there.",
+    "Target the master branch."
+   ],
+   "patch": "patches/godot-117799/0001-Document-the-length-limit-of-lookbehind-assertions-i.patch",
+   "pr_text": "patches/godot-117799/PR.md",
+   "status": "prepared",
+   "pr_url": null
+  }
+ ]
+}

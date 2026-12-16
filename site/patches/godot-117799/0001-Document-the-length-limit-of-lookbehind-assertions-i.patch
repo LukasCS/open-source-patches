@@ -1,0 +1,57 @@
+From e294794f667f65bc9fdb0457bf240377caf2b060 Mon Sep 17 00:00:00 2001
+From: LukasCS <212008074+LukasCS@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 17:13:10 +0000
+Subject: [PATCH] Document the length limit of lookbehind assertions in `RegEx`
+
+---
+ doc/classes/RegEx.xml            |  1 +
+ tests/core/string/test_regex.cpp | 23 +++++++++++++++++++++++
+ 2 files changed, 24 insertions(+)
+
+diff --git a/doc/classes/RegEx.xml b/doc/classes/RegEx.xml
+index 394f31d..6f8d3ed 100644
+--- a/doc/classes/RegEx.xml
++++ b/doc/classes/RegEx.xml
+@@ -43,6 +43,7 @@
+ 		print(results) # Prints ["One", "Two", "Three"]
+ 		[/codeblock]
+ 		[b]Note:[/b] Godot's regex implementation is based on the [url=https://pcre2project.github.io/pcre2/]PCRE2[/url] library. You can view the full pattern reference [url=https://pcre2project.github.io/pcre2/doc/pcre2pattern/]here[/url].
++		[b]Note:[/b] A lookbehind assertion can match at most 255 characters. If the pattern inside a lookbehind can match more than 255 characters, for example [code](?&lt;=^.{0,256})[/code] or [code](?&lt;=^.*)[/code], [method compile] fails and returns an error. Lookahead assertions do not have this limit.
+ 		[b]Tip:[/b] You can use [url=https://regexr.com/]Regexr[/url] to test regular expressions online.
+ 	</description>
+ 	<tutorials>
+diff --git a/tests/core/string/test_regex.cpp b/tests/core/string/test_regex.cpp
+index 63336dd..0965570 100644
+--- a/tests/core/string/test_regex.cpp
++++ b/tests/core/string/test_regex.cpp
+@@ -417,4 +417,27 @@ TEST_CASE("[RegEx] Lookbehind groups empty matches") {
+ 	CHECK(match->get_string(1) == String("b"));
+ }
+ 
++TEST_CASE("[RegEx] Lookbehind length limit") {
++	const String s = "abcda";
++
++	RegEx re_short("(?<=^.{0,255})a");
++	REQUIRE(re_short.is_valid());
++	Ref<RegExMatch> match = re_short.search(s);
++	REQUIRE(match.is_valid());
++	CHECK(match->get_start(0) == 0);
++
++	RegEx re_long;
++	ERR_PRINT_OFF;
++	CHECK(re_long.compile("(?<=^.{0,256})a") == FAILED);
++	CHECK(re_long.compile("(?<=^.*)a") == FAILED);
++	ERR_PRINT_ON;
++	CHECK_FALSE(re_long.is_valid());
++
++	RegEx re_lookahead("a(?=.{0,1000}$)");
++	REQUIRE(re_lookahead.is_valid());
++	match = re_lookahead.search(s);
++	REQUIRE(match.is_valid());
++	CHECK(match->get_start(0) == 0);
++}
++
+ } // namespace TestRegEx
+-- 
+2.43.0
+

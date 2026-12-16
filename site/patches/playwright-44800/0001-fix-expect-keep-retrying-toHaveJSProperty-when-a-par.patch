@@ -1,0 +1,80 @@
+From 96d1df592455281ac5b75186313c88b073e2a94d Mon Sep 17 00:00:00 2001
+From: LukasCS <212008074+LukasCS@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 17:11:09 +0000
+Subject: [PATCH] fix(expect): keep retrying toHaveJSProperty when a parent
+ property is null
+
+A dotted property path read the last key from a null parent and threw a
+TypeError, which stopped the retries. Now a null or undefined parent
+gives an undefined value, so the matcher waits for the page to set it.
+
+Fixes #44800
+---
+ packages/injected/src/injectedScript.ts |  4 +++-
+ tests/page/expect-misc.spec.ts          | 18 ++++++++++++++++++
+ tests/registry.md                       |  2 ++
+ 3 files changed, 23 insertions(+), 1 deletion(-)
+
+diff --git a/packages/injected/src/injectedScript.ts b/packages/injected/src/injectedScript.ts
+index 519fb6e..e8fb01b 100644
+--- a/packages/injected/src/injectedScript.ts
++++ b/packages/injected/src/injectedScript.ts
+@@ -1618,10 +1618,12 @@ export class InjectedScript {
+         let target = element;
+         const properties = options.expressionArg.split('.');
+         for (let i = 0; i < properties.length - 1; i++) {
+-          if (typeof target !== 'object' || !(properties[i] in target))
++          if (typeof target !== 'object' || target === null || !(properties[i] in target))
+             return { received: undefined, matches: false };
+           target = (target as any)[properties[i]];
+         }
++        if (target === null || target === undefined)
++          return { received: undefined, matches: false };
+         const received = (target as any)[properties[properties.length - 1]];
+         const matches = deepEquals(received, options.expectedValue);
+         return { received, matches };
+diff --git a/tests/page/expect-misc.spec.ts b/tests/page/expect-misc.spec.ts
+index adbdc67..d687814 100644
+--- a/tests/page/expect-misc.spec.ts
++++ b/tests/page/expect-misc.spec.ts
+@@ -222,6 +222,24 @@ Timeout:  200ms`);
+     const error2 = await expect(locator).toHaveJSProperty('foo.nested.a', 2, { timeout: 1000 }).catch(e => e);
+     expect.soft(stripAnsi(error2.message)).toContain(`Received: 1`);
+   });
++
++  test('EX-331 retry nested when a parent is null', { annotation: { type: 'issue', description: 'https://github.com/microsoft/playwright/issues/44800' } }, async ({ page }) => {
++    await page.setContent('<div></div>');
++    const locator = page.locator('div');
++    await locator.evaluate(e => {
++      (e as any).record = null;
++      setTimeout(() => (e as any).record = { amount: 42 }, 300);
++    });
++    await expect(locator).toHaveJSProperty('record.amount', 42, { timeout: 5000 });
++  });
++
++  test('EX-332 fail nested when a parent stays null', { annotation: { type: 'issue', description: 'https://github.com/microsoft/playwright/issues/44800' } }, async ({ page }) => {
++    await page.setContent('<div></div>');
++    await page.$eval('div', e => (e as any).record = { inner: null });
++    const locator = page.locator('div');
++    const error = await expect(locator).toHaveJSProperty('record.inner.amount', 42, { timeout: 500 }).catch(e => e);
++    expect(stripAnsi(error.message)).toContain(`Received: undefined`);
++  });
+ });
+ 
+ test.describe('toHaveClass', () => {
+diff --git a/tests/registry.md b/tests/registry.md
+index b6beeb8..0bf736d 100644
+--- a/tests/registry.md
++++ b/tests/registry.md
+@@ -2605,6 +2605,8 @@ subsystem, add a row to the Subsystems table. Then update this file:
+ | `EX-328` | `page/matchers.misc.spec.ts` | should print no-locator-resolved error when locator matcher did not resolve to any element |
+ | `EX-329` | `page/expect-to-have-text.spec.ts` | not.toHaveText › should preserve received text when negated normalized matches fail |
+ | `EX-330` | `page/expect-misc.spec.ts` | toHaveURL › resolve predicate while the load event is pending |
++| `EX-331` | `page/expect-misc.spec.ts` | toHaveJSProperty › retry nested when a parent is null |
++| `EX-332` | `page/expect-misc.spec.ts` | toHaveJSProperty › fail nested when a parent stays null |
+ 
+ ### FA — Favicon
+ 
+-- 
+2.43.0
+

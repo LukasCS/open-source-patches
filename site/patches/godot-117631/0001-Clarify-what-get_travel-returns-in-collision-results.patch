@@ -1,0 +1,67 @@
+From 91a383e9693fb6de7a531dff90476362e9405f6f Mon Sep 17 00:00:00 2001
+From: LukasCS <212008074+LukasCS@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 17:12:20 +0000
+Subject: [PATCH] Clarify what `get_travel()` returns in collision results
+
+---
+ doc/classes/KinematicCollision2D.xml      | 2 +-
+ doc/classes/KinematicCollision3D.xml      | 2 +-
+ doc/classes/PhysicsTestMotionResult2D.xml | 2 +-
+ doc/classes/PhysicsTestMotionResult3D.xml | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/doc/classes/KinematicCollision2D.xml b/doc/classes/KinematicCollision2D.xml
+index 4b526d8..f6319a5 100644
+--- a/doc/classes/KinematicCollision2D.xml
++++ b/doc/classes/KinematicCollision2D.xml
+@@ -86,7 +86,7 @@
+ 		<method name="get_travel" qualifiers="const">
+ 			<return type="Vector2" />
+ 			<description>
+-				Returns the moving object's travel before collision.
++				Returns the moving object's travel up to the point where it collided. This includes any recovery motion that first moved the object out of an overlapping body. The rest of the motion, which the object did not travel, is returned by [method get_remainder].
+ 			</description>
+ 		</method>
+ 	</methods>
+diff --git a/doc/classes/KinematicCollision3D.xml b/doc/classes/KinematicCollision3D.xml
+index 6fffe1a..2f706eb 100644
+--- a/doc/classes/KinematicCollision3D.xml
++++ b/doc/classes/KinematicCollision3D.xml
+@@ -102,7 +102,7 @@
+ 		<method name="get_travel" qualifiers="const">
+ 			<return type="Vector3" />
+ 			<description>
+-				Returns the moving object's travel before collision.
++				Returns the moving object's travel up to the point where it collided. This includes any recovery motion that first moved the object out of an overlapping body. The rest of the motion, which the object did not travel, is returned by [method get_remainder].
+ 			</description>
+ 		</method>
+ 	</methods>
+diff --git a/doc/classes/PhysicsTestMotionResult2D.xml b/doc/classes/PhysicsTestMotionResult2D.xml
+index f892f7d..50f16db 100644
+--- a/doc/classes/PhysicsTestMotionResult2D.xml
++++ b/doc/classes/PhysicsTestMotionResult2D.xml
+@@ -85,7 +85,7 @@
+ 		<method name="get_travel" qualifiers="const">
+ 			<return type="Vector2" />
+ 			<description>
+-				Returns the moving object's travel before collision.
++				Returns the moving object's travel up to the point where it collided. This includes any recovery motion that first moved the object out of an overlapping body. The rest of the motion, which the object did not travel, is returned by [method get_remainder].
+ 			</description>
+ 		</method>
+ 	</methods>
+diff --git a/doc/classes/PhysicsTestMotionResult3D.xml b/doc/classes/PhysicsTestMotionResult3D.xml
+index 588fcc3..cad67b6 100644
+--- a/doc/classes/PhysicsTestMotionResult3D.xml
++++ b/doc/classes/PhysicsTestMotionResult3D.xml
+@@ -100,7 +100,7 @@
+ 		<method name="get_travel" qualifiers="const">
+ 			<return type="Vector3" />
+ 			<description>
+-				Returns the moving object's travel before collision.
++				Returns the moving object's travel up to the point where it collided. This includes any recovery motion that first moved the object out of an overlapping body. The rest of the motion, which the object did not travel, is returned by [method get_remainder].
+ 			</description>
+ 		</method>
+ 	</methods>
+-- 
+2.43.0
+

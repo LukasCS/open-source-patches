@@ -1,0 +1,84 @@
+From 350220115e50c092e6d77b0e53033a9f2555a32a Mon Sep 17 00:00:00 2001
+From: LukasCS <212008074+LukasCS@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 17:08:08 +0000
+Subject: [PATCH] fix(test runner): apply tsconfig paths to .mts and .cts files
+ without allowJs
+
+Test discovery treated only .ts and .tsx as TypeScript when it decided
+whether to use tsconfig paths. A .mts or .cts spec without allowJs could
+not import a path alias.
+
+Fixes #44799
+---
+ .../playwright/src/transform/transform.ts     |  3 +-
+ tests/playwright-test/resolver.spec.ts        | 33 +++++++++++++++++++
+ 2 files changed, 35 insertions(+), 1 deletion(-)
+
+diff --git a/packages/playwright/src/transform/transform.ts b/packages/playwright/src/transform/transform.ts
+index a96db72..36436d2 100644
+--- a/packages/playwright/src/transform/transform.ts
++++ b/packages/playwright/src/transform/transform.ts
+@@ -142,6 +142,7 @@ function loadAndValidateTsconfigsForFolder(folder: string): ParsedTsConfigData[]
+ }
+ 
+ const pathSeparator = process.platform === 'win32' ? ';' : ':';
++const kTypeScriptExtensions = ['.ts', '.tsx', '.mts', '.cts'];
+ const builtins = new Set(Module.builtinModules);
+ 
+ export function resolveHook(filename: string, specifier: string): string | undefined {
+@@ -158,7 +159,7 @@ export function resolveHook(filename: string, specifier: string): string | undef
+    * https://www.typescriptlang.org/docs/handbook/modules/reference.html#paths-should-not-point-to-monorepo-packages-or-node_modules-packages
+    * However, if path-mapping doesn't yield a result, TypeScript falls back to the default resolution through node_modules.
+    */
+-  const isTypeScript = filename.endsWith('.ts') || filename.endsWith('.tsx');
++  const isTypeScript = kTypeScriptExtensions.includes(path.extname(filename));
+   const tsconfigs = loadAndValidateTsconfigsForFile(filename);
+   for (const tsconfig of tsconfigs) {
+     if (!isTypeScript && !tsconfig.allowJs)
+diff --git a/tests/playwright-test/resolver.spec.ts b/tests/playwright-test/resolver.spec.ts
+index 0855fdb..d29acbc 100644
+--- a/tests/playwright-test/resolver.spec.ts
++++ b/tests/playwright-test/resolver.spec.ts
+@@ -488,6 +488,39 @@ test('should not respect path resolver for JS files w/o allowJS', async ({ runIn
+   expect(result.exitCode).toBe(1);
+ });
+ 
++test('should respect path resolver for .mts and .cts files w/o allowJs', { annotation: { type: 'issue', description: 'https://github.com/microsoft/playwright/issues/44799' } }, async ({ runInlineTest }) => {
++  const result = await runInlineTest({
++    'playwright.config.ts': `export default { projects: [{name: 'foo'}], };`,
++    'tsconfig.json': `{
++      "compilerOptions": {
++        "paths": {
++          "@lib/*": ["./lib/*"],
++        },
++      },
++    }`,
++    'a.test.mts': `
++      import { foo } from '@lib/util';
++      import { test, expect } from '@playwright/test';
++      test('mts', ({}, testInfo) => {
++        expect(testInfo.project.name).toBe(foo);
++      });
++    `,
++    'b.test.cts': `
++      const { foo } = require('@lib/util');
++      const { test, expect } = require('@playwright/test');
++      test('cts', ({}, testInfo) => {
++        expect(testInfo.project.name).toBe(foo);
++      });
++    `,
++    'lib/util.ts': `
++      export const foo = 'foo';
++    `,
++  });
++
++  expect(result.passed).toBe(2);
++  expect(result.exitCode).toBe(0);
++});
++
+ test('should respect path resolver for JS and TS files from jsconfig.json', async ({ runInlineTest }) => {
+   const result = await runInlineTest({
+     'playwright.config.ts': `export default { projects: [{name: 'foo'}], };`,
+-- 
+2.43.0
+

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open-source patches tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Open-source patches tracker</h1>
+  <p class="lead">Ten fixes for open issues in Playwright and Godot, each with a test or a documentation check, written
+  and checked locally. The pull requests are opened from the LukasCS account one at a time; this page shows where each
+  one stands.</p>
+  <div id="counts" class="counts"></div>
+</header>
+<main>
+  <section class="note" id="search-note"></section>
+  <div class="filters" role="group" aria-label="Filter by project">
+    <button data-filter="all" class="on">All</button>
+    <button data-filter="Playwright">Playwright</button>
+    <button data-filter="Godot">Godot</button>
+    <button data-filter="FastAPI">FastAPI</button>
+    <button data-filter="Ollama">Ollama</button>
+  </div>
+  <div id="list"></div>
+</main>
+<dialog id="patch-view">
+  <div class="dlg-head"><strong id="patch-title"></strong> <button id="patch-close" aria-label="Close">Close</button></div>
+  <pre id="patch-body"></pre>
+</dialog>
+<footer>
+  <p>Data: <a href="data/issues.json">issues.json</a>. Issue state as checked on <span id="checked"></span> with the
+  GitHub search API. Source: <a href="https://github.com/LukasCS/open-source-patches">github.com/LukasCS/open-source-patches</a>.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
