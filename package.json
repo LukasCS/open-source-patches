@@ -1,0 +1,13 @@
+{
+  "name": "open-source-patches",
+  "private": true,
+  "type": "module",
+  "description": "Tracker page for ten prepared open-source patches; Playwright is used only to check the page and take screenshots.",
+  "scripts": {
+    "check-page": "node tools/page_check.mjs",
+    "shots": "node tools/shots.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}
