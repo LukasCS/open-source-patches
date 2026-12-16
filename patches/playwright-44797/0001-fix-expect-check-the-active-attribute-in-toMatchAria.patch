@@ -1,0 +1,67 @@
+From 820bbff2a38d73ccd769edd7fb47e673b32c044e Mon Sep 17 00:00:00 2001
+From: LukasCS <212008074+LukasCS@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 17:11:53 +0000
+Subject: [PATCH] fix(expect): check the active attribute in
+ toMatchAriaSnapshot
+
+The template parser accepted [active], but the matcher did not compare
+it. A template with [active] matched an element without focus.
+
+Fixes #44797
+---
+ packages/injected/src/ariaSnapshot.ts     |  2 ++
+ tests/page/to-match-aria-snapshot.spec.ts | 15 +++++++++++++++
+ tests/registry.md                         |  1 +
+ 3 files changed, 18 insertions(+)
+
+diff --git a/packages/injected/src/ariaSnapshot.ts b/packages/injected/src/ariaSnapshot.ts
+index f8189a5..6735897 100644
+--- a/packages/injected/src/ariaSnapshot.ts
++++ b/packages/injected/src/ariaSnapshot.ts
+@@ -410,6 +410,8 @@ function matchesNode(node: aria.AriaNode | string, template: aria.AriaTemplateNo
+     return false;
+   if (template.checked !== undefined && template.checked !== node.checked)
+     return false;
++  if (template.active !== undefined && template.active !== !!node.active)
++    return false;
+   if (template.disabled !== undefined && template.disabled !== node.disabled)
+     return false;
+   if (template.expanded !== undefined && template.expanded !== node.expanded)
+diff --git a/tests/page/to-match-aria-snapshot.spec.ts b/tests/page/to-match-aria-snapshot.spec.ts
+index dd59185..077a458 100644
+--- a/tests/page/to-match-aria-snapshot.spec.ts
++++ b/tests/page/to-match-aria-snapshot.spec.ts
+@@ -1063,3 +1063,18 @@ test('AR-176 should report unknown property', async ({ page }) => {
+   `).catch(e => e);
+   expect(stripAnsi(error.message)).toContain(`Error: Unknown property "/ulr", expected "/url", "/placeholder" or "/children"`);
+ });
++
++test('AR-178 should match the active attribute', { annotation: { type: 'issue', description: 'https://github.com/microsoft/playwright/issues/44797' } }, async ({ page }) => {
++  await page.setContent(`<button>Save</button><button>Cancel</button>`);
++  await page.getByRole('button', { name: 'Cancel' }).focus();
++  await expect(page.locator('body')).toMatchAriaSnapshot(`
++    - button "Save"
++    - button "Cancel" [active]
++  `);
++  await expect(page.locator('body')).not.toMatchAriaSnapshot(`
++    - button "Save" [active]
++  `, { timeout: 1000 });
++  await expect(page.locator('body')).not.toMatchAriaSnapshot(`
++    - button "Cancel" [active=false]
++  `, { timeout: 1000 });
++});
+diff --git a/tests/registry.md b/tests/registry.md
+index b6beeb8..587ea6c 100644
+--- a/tests/registry.md
++++ b/tests/registry.md
+@@ -314,6 +314,7 @@ subsystem, add a row to the Subsystems table. Then update this file:
+ | `AR-175` | `page/to-match-aria-snapshot.spec.ts` | should match placeholder |
+ | `AR-176` | `page/to-match-aria-snapshot.spec.ts` | should report unknown property |
+ | `AR-177` | `library/role-utils.spec.ts` | should fall back to aria-label when aria-labelledby gives only whitespace |
++| `AR-178` | `page/to-match-aria-snapshot.spec.ts` | should match the active attribute |
+ 
+ ### AT — Add script and style tags
+ 
+-- 
+2.43.0
+
