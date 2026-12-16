@@ -304,7 +304,7 @@
     }
    ],
    "not_run": [
-    "Building the engine and running its unit tests: the SCons build stops with 'The Python zstandard module is needed', and that package was not installed (installing what a project lists waits for Lukas's yes).",
+    "Building the engine with this change: it changes documentation only, so the engine binary would not differ. The engine build and its unit tests were run once, for #117799.",
     "Seeing the changed page in the editor's built-in help or on docs.godotengine.org: only the XML checker and the RST generator in dry-run mode were run."
    ],
    "before_opening": [
@@ -352,7 +352,7 @@
     }
    ],
    "not_run": [
-    "Building the engine and running its unit tests: the SCons build stops with 'The Python zstandard module is needed', and that package was not installed (installing what a project lists waits for Lukas's yes).",
+    "Building the engine with this change: it changes documentation only, so the engine binary would not differ. The engine build and its unit tests were run once, for #117799.",
     "Seeing the changed page in the editor's built-in help or on docs.godotengine.org: only the XML checker and the RST generator in dry-run mode were run."
    ],
    "before_opening": [
@@ -400,7 +400,7 @@
     }
    ],
    "not_run": [
-    "Building the engine and running its unit tests: the SCons build stops with 'The Python zstandard module is needed', and that package was not installed (installing what a project lists waits for Lukas's yes).",
+    "Building the engine with this change: it changes documentation only, so the engine binary would not differ. The engine build and its unit tests were run once, for #117799.",
     "Seeing the changed page in the editor's built-in help or on docs.godotengine.org: only the XML checker and the RST generator in dry-run mode were run."
    ],
    "before_opening": [
@@ -450,7 +450,7 @@
     }
    ],
    "not_run": [
-    "Building the engine and running its unit tests: the SCons build stops with 'The Python zstandard module is needed', and that package was not installed (installing what a project lists waits for Lukas's yes).",
+    "Building the engine with this change: it changes documentation only, so the engine binary would not differ. The engine build and its unit tests were run once, for #117799.",
     "Listening to the sound in a running engine: the explanation comes from reading audio_stream_player_3d.cpp.",
     "Seeing the changed page in the editor's built-in help or on docs.godotengine.org: only the XML checker and the RST generator in dry-run mode were run."
    ],
@@ -501,7 +501,7 @@
     }
    ],
    "not_run": [
-    "Building the engine and running its unit tests: the SCons build stops with 'The Python zstandard module is needed', and that package was not installed (installing what a project lists waits for Lukas's yes).",
+    "Building the engine with this change: it changes documentation only, so the engine binary would not differ. The engine build and its unit tests were run once, for #117799.",
     "Seeing the changed page in the editor's built-in help or on docs.godotengine.org: only the XML checker and the RST generator in dry-run mode were run."
    ],
    "before_opening": [
@@ -555,11 +555,23 @@
      "command": "patches/godot-117799/pcre-probe/build_and_run.sh <godot checkout>",
      "result": "pass: 255 characters compiles and matches; 256 and .* fail to compile; a 1000-character lookahead matches",
      "log": "runs/godot-117799-pcre-probe.log"
+    },
+    {
+     "what": "Godot test binary built at the base commit and with the change: the RegEx unit tests, including the new one",
+     "command": "patches/godot-117799/engine-tests/build_and_test.sh <godot checkout>",
+     "result": "pass: 18 RegEx test cases pass without the change; 19 pass with it, and the new one is among them",
+     "log": "runs/godot-117799-engine-tests.log"
+    },
+    {
+     "what": "All of Godot's unit tests in the same build, with and without the change",
+     "command": "patches/godot-117799/engine-tests/build_and_test.sh <godot checkout>",
+     "result": "pass: 1271 of 1293 test cases pass with the change (1270 of 1292 without it); the 22 that fail are the same with and without it (GUI, 3D physics and network tests in a build with no display)",
+     "log": "runs/godot-117799-engine-tests.log"
     }
    ],
    "not_run": [
-    "The new unit test in tests/core/string/test_regex.cpp: it needs the engine build, which stops with 'The Python zstandard module is needed' (package not installed without Lukas's yes). The same PCRE2 behaviour was checked with the small C program instead.",
-    "Seeing the changed page in the editor's built-in help or on docs.godotengine.org: only the XML checker and the RST generator in dry-run mode were run."
+    "Seeing the changed page in the editor's built-in help or on docs.godotengine.org: only the XML checker and the RST generator in dry-run mode were run.",
+    "The full engine with the editor, display, audio and all modules: the test binary was built with only the regex module and no display or audio, so 22 GUI, 3D physics and network test cases fail in it, the same 22 with and without the change."
    ],
    "before_opening": [
     "Read the issue's comments; they were not read when the patch was made.",

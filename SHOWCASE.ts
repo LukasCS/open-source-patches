@@ -6,7 +6,7 @@
     tagline: 'Ten fixes for open Playwright and Godot issues, each with a test or a doc check, tracked on one page.',
     summary: [
       'Four Playwright bug fixes: tsconfig paths for .mts and .cts test files, exact paths keys over wildcard keys, toHaveJSProperty retrying when a parent is null, and the [active] attribute in toMatchAriaSnapshot. Each comes with a test that failed without the change; the changed spec files pass in Chromium.',
-      'Six Godot class reference fixes, written from the engine source, all passing Godot\'s class reference checker; the RegEx one adds a unit test and a C probe of the bundled PCRE2. The page lists each issue, its checks and its status: prepared, not opened yet.',
+      'Six Godot class reference fixes, written from the engine source, all passing Godot\'s class reference checker; the RegEx one adds a unit test, which passes in a Godot build, and a C probe of the bundled PCRE2. The page lists each issue, its checks and its status: prepared, not opened yet.',
     ],
     kinds: ['tool'],
     stack: ['TypeScript', 'Playwright', 'C++', 'Godot', 'Python', 'GitHub Actions'],

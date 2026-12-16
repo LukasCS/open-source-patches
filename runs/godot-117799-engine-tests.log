@@ -1,0 +1,83 @@
+$ patches/godot-117799/engine-tests/build_and_test.sh <godot checkout> ~/gv/bin/scons
+run 2026-12-16 on Linux, 4 CPU cores; Python 3.13.18, zstandard 0.26.0
+SCons 4.11.1, gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+build flags: platform=linuxbsd target=template_debug tests=yes modules_enabled_by_default=no module_regex_enabled=yes x11=no wayland=no vulkan=no opengl3=no alsa=no pulseaudio=no dbus=no speechd=no fontconfig=no udev=no
+
+== base (commit 4e91a80)
+build exit 0
+$ bin/godot.linuxbsd.template_debug.x86_64 --test --test-case="*RegEx*"
+[doctest] test cases:  18 |  18 passed | 0 failed | 1275 skipped
+[doctest] assertions: 169 | 169 passed | 0 failed |
+[doctest] Status: SUCCESS!
+$ bin/godot.linuxbsd.template_debug.x86_64 --test --test-case="[RegEx] Lookbehind length limit"
+[doctest] test cases: 0 | 0 passed | 0 failed | 1293 skipped
+[doctest] assertions: 0 | 0 passed | 0 failed |
+[doctest] Status: SUCCESS!
+$ bin/godot.linuxbsd.template_debug.x86_64 --test   (all unit tests)
+[doctest] test cases:   1292 |   1270 passed |   22 failed | 1 skipped
+[doctest] assertions: 441619 | 439621 passed | 1998 failed |
+[doctest] Status: FAILURE!
+failing test cases (22):
+  failed: [IP] resolve_hostname
+  failed: [SceneTree][CodeEdit] completion
+  failed: [SceneTree][CodeEdit] indent
+  failed: [SceneTree][CodeEdit] text manipulation
+  failed: [SceneTree][ColorPicker]
+  failed: [SceneTree][PhysicsServer3D][Generic6DOFJoint3D] DRIVE FLT_MAX after legacy motor round-trips through storage
+  failed: [SceneTree][PhysicsServer3D][Generic6DOFJoint3D] Drive force and torque limits defaults are unlimited
+  failed: [SceneTree][PhysicsServer3D][Generic6DOFJoint3D] Drive force and torque limits params round-trip per axis
+  failed: [SceneTree][RichTextLabel] Custom minimum size with fit content
+  failed: [SceneTree][RichTextLabel] Sizing with fit content
+  failed: [SceneTree][SplitContainer] More children
+  failed: [SceneTree][SplitContainer] Two children
+  failed: [SceneTree][TabBar] Sizing
+  failed: [SceneTree][TabBar] layout and offset
+  failed: [SceneTree][TextEdit] caret
+  failed: [SceneTree][TextEdit] fit content scrollbar behavior
+  failed: [SceneTree][TextEdit] gutters
+  failed: [SceneTree][TextEdit] line wrapping
+  failed: [SceneTree][TextEdit] mouse
+  failed: [SceneTree][TextEdit] multicaret
+  failed: [SceneTree][TextEdit] text entry
+  failed: [SceneTree][TextEdit] viewport
+
+== patched (commit 4e91a80 + 0001-Document-the-length-limit-of-lookbehind-assertions-i.patch)
+build exit 0
+$ bin/godot.linuxbsd.template_debug.x86_64 --test --test-case="*RegEx*"
+[doctest] test cases:  19 |  19 passed | 0 failed | 1275 skipped
+[doctest] assertions: 178 | 178 passed | 0 failed |
+[doctest] Status: SUCCESS!
+$ bin/godot.linuxbsd.template_debug.x86_64 --test --test-case="[RegEx] Lookbehind length limit"
+[doctest] test cases: 1 | 1 passed | 0 failed | 1293 skipped
+[doctest] assertions: 9 | 9 passed | 0 failed |
+[doctest] Status: SUCCESS!
+$ bin/godot.linuxbsd.template_debug.x86_64 --test   (all unit tests)
+[doctest] test cases:   1293 |   1271 passed |   22 failed | 1 skipped
+[doctest] assertions: 441628 | 439630 passed | 1998 failed |
+[doctest] Status: FAILURE!
+failing test cases (22):
+  failed: [IP] resolve_hostname
+  failed: [SceneTree][CodeEdit] completion
+  failed: [SceneTree][CodeEdit] indent
+  failed: [SceneTree][CodeEdit] text manipulation
+  failed: [SceneTree][ColorPicker]
+  failed: [SceneTree][PhysicsServer3D][Generic6DOFJoint3D] DRIVE FLT_MAX after legacy motor round-trips through storage
+  failed: [SceneTree][PhysicsServer3D][Generic6DOFJoint3D] Drive force and torque limits defaults are unlimited
+  failed: [SceneTree][PhysicsServer3D][Generic6DOFJoint3D] Drive force and torque limits params round-trip per axis
+  failed: [SceneTree][RichTextLabel] Custom minimum size with fit content
+  failed: [SceneTree][RichTextLabel] Sizing with fit content
+  failed: [SceneTree][SplitContainer] More children
+  failed: [SceneTree][SplitContainer] Two children
+  failed: [SceneTree][TabBar] Sizing
+  failed: [SceneTree][TabBar] layout and offset
+  failed: [SceneTree][TextEdit] caret
+  failed: [SceneTree][TextEdit] fit content scrollbar behavior
+  failed: [SceneTree][TextEdit] gutters
+  failed: [SceneTree][TextEdit] line wrapping
+  failed: [SceneTree][TextEdit] mouse
+  failed: [SceneTree][TextEdit] multicaret
+  failed: [SceneTree][TextEdit] text entry
+  failed: [SceneTree][TextEdit] viewport
+
+same failing test cases with and without the patch: yes
+exit 0

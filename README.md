@@ -26,7 +26,7 @@ following the project's contribution rules. Each patch here does that in a real,
 | Godot | [#126546](https://github.com/godotengine/godot/issues/126546) | bitwise operators work only on `int` in GDScript, not `bool` | class reference checker, XML schema |
 | Godot | [#122177](https://github.com/godotengine/godot/issues/122177) | when the `AudioStreamPlayer3D` attenuation filter acts | class reference checker, XML schema |
 | Godot | [#119628](https://github.com/godotengine/godot/issues/119628) | what `Logger._log_error()` receives from `push_error()` | class reference checker, XML schema |
-| Godot | [#117799](https://github.com/godotengine/godot/issues/117799) | `RegEx` lookbehinds are limited to 255 characters; unit test added | checker, schema, PCRE2 built and probed |
+| Godot | [#117799](https://github.com/godotengine/godot/issues/117799) | `RegEx` lookbehinds are limited to 255 characters; unit test added | checker, schema, PCRE2 built and probed, engine unit tests |
 
 ### How the issues were chosen
 
@@ -68,7 +68,9 @@ each number with this table.
 | to-match-aria-snapshot.spec.ts in Chromium with the 44797 change | 39 passed |
 | new tests failing without the change (44799, 44794, 44800, 44797) | 4 of 4 fixes |
 | Godot patches with no class reference warnings | 6 of 6 |
-| saved checks passed | 30 of 31 |
+| Godot RegEx unit test cases with the 117799 change | 19 passed |
+| Godot unit test cases that fail both with and without the 117799 change | 22 |
+| saved checks passed | 32 of 33 |
 | saved checks not run | 1 |
 
 Commands (run inside the upstream clone, at the base commit with the patch applied):
@@ -80,6 +82,8 @@ Commands (run inside the upstream clone, at the base commit with the patch appli
   `xmllint --noout --schema doc/class.xsd <changed file>`
 - All Playwright checks at once, before and after each change: `tools/rerun_playwright.sh /path/to/playwright`
 - PCRE2 probe for #117799: `patches/godot-117799/pcre-probe/build_and_run.sh /path/to/godot`
+- Godot engine build and unit tests for #117799, at the base commit and with the patch:
+  `patches/godot-117799/engine-tests/build_and_test.sh /path/to/godot` (needs `pip install scons zstandard`)
 
 The one check not run is the Firefox attempt for #44797 (see below).
 
@@ -90,6 +94,7 @@ The one check not run is the Firefox attempt for #44797 (see below).
 - Node 22.23.5 for the build and the test-runner tests; Node 26.15.0 and Chromium 1259 inside
   `mcr.microsoft.com/playwright:v1.66.0-noble` for the browser tests and the page check (npm `playwright` 1.66.0)
 - Python 3.13.18, libxml2 2.9.14 (`xmllint`), gcc 13.3.0, Docker 29.10.1
+- SCons 4.11.1 and Python zstandard 0.26.0 for the Godot build; Godot's own doctest 2.5.3 for its unit tests
 
 ## Not run yet
 
@@ -98,9 +103,10 @@ The one check not run is the Firefox attempt for #44797 (see below).
   network where this was built. The attempt is in `runs/playwright-44797-firefox-attempt.log`.
 - **Playwright on Windows and macOS**, and the full lint and type check (`npm run flint`) and full test suites: only
   the changed files and the changed spec files were checked.
-- **Godot engine build and unit tests**, including the new `[RegEx] Lookbehind length limit` test. The SCons build stops
-  with "The Python `zstandard` module is needed"; that package was not installed. The PCRE2 behaviour the test checks was
-  confirmed with a small C program built against the same PCRE2 sources.
+- **The full Godot engine.** The engine and its unit tests were built for #117799, but as a test binary with only the
+  `regex` module and no display, audio or 3D physics. In that build 22 GUI, 3D physics and network test cases fail, the
+  same 22 with and without the patch (`runs/godot-117799-engine-tests.log`). The other five Godot patches change
+  documentation only, so they were not built.
 - **Godot behaviour in a running engine** (for example the audio filter in #122177): the explanations come from reading
   the engine source, as each pull request text says.
 - **The issue comments** were not read (only the issue text and labels), so a maintainer may already have asked for

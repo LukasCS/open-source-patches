@@ -67,6 +67,10 @@ def main():
             "{} of 4 fixes".format(sum(any('failed without the change' in r['result'] for r in i['runs']) for i in data['issues'])),
         "Godot patches with no class reference warnings": "{} of 6".format(sum(
             'No warnings or errors found' in (ROOT / 'runs' / f'godot-{n}-doccheck.log').read_text() for n in GODOT)),
+        "Godot RegEx unit test cases with the 117799 change": "{} passed".format(re.findall(
+            r"test cases:\s+(\d+) \|\s+\d+ passed \| 0 failed", (ROOT / 'runs' / 'godot-117799-engine-tests.log').read_text().split('== patched')[1])[0]),
+        "Godot unit test cases that fail both with and without the 117799 change": str(sum(
+            1 for line in (ROOT / 'runs' / 'godot-117799-engine-tests.log').read_text().split('== patched')[1].splitlines() if line.startswith('  failed: '))),
         "saved checks passed": f"{sum(r['result'].startswith('pass') for r in runs)} of {len(runs)}",
         "saved checks not run": f"{sum(r['result'].startswith('not run') for r in runs)}",
     }

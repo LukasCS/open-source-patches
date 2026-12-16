@@ -34,3 +34,5 @@ A unit test in `tests/core/string/test_regex.cpp` checks that a 255-character lo
 - Godot's pull request template says: "Use of AI must be disclosed and should include a description of how it was used."
   Decide what to write there before opening.
 - Target the `master` branch. Apply with `git am` on a branch of your fork.
+- The new test was run: in a Godot test build, 19 of 19 RegEx test cases pass with this patch and the other unit tests
+  fail or pass the same way as without it (`runs/godot-117799-engine-tests.log` in this project).

@@ -66,6 +66,20 @@ def result(run, ex):
               and "(?<=^.*)a                compile error 125" in log and "a(?=.{0,1000}$)          match at 0" in log)
         return ("pass: 255 characters compiles and matches; 256 and .* fail to compile; a 1000-character lookahead matches"
                 if ok else "fail: see log")
+    if kind == "engine-regex":
+        base, patched = log.split("== patched", 1)
+        ok = ("test cases:  18 |  18 passed | 0 failed" in base and "test cases:  19 |  19 passed | 0 failed" in patched
+              and "test cases: 1 | 1 passed | 0 failed" in patched)
+        return ("pass: 18 RegEx test cases pass without the change; 19 pass with it, and the new one is among them"
+                if ok else "fail: see log")
+    if kind == "engine-all":
+        m = [c for c in re.findall(r"test cases:\s+(\d+) \|\s+(\d+) passed \|\s+(\d+) failed", log) if int(c[0]) > 1000]
+        same = "same failing test cases with and without the patch: yes" in log
+        if len(m) == 2 and same and "build exit 0" in log:
+            (t0, p0, f0), (t1, p1, f1) = m
+            return (f"pass: {p1} of {t1} test cases pass with the change ({p0} of {t0} without it); "
+                    f"the {f1} that fail are the same with and without it (GUI, 3D physics and network tests in a build with no display)")
+        return "fail: see log"
     if kind == "notrun":
         m = re.search(r"Executable doesn't exist at (\S+)", log)
         return "not run: " + (f"browser build {m.group(1).split('/')[2]} is not in the image" if m else "see log")
